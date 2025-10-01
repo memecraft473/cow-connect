@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products Table</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<style>.animate-bounce-slow {
+      animation: bounce 2s infinite;
+    }
+    .lucide-icon {
+      width: 24px;
+      height: 24px;
+      color: #4b5563;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .lucide-icon:hover {
+      color: #16a34a;
+    }
+    .tooltip {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tooltip-text {
+      position: absolute;
+      left: 3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #1f2937;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .tooltip:hover .tooltip-text {
+      opacity: 1;
+    }
+    .dropdown-content {
+      position: absolute;
+      left: 3.5rem;
+      top: 2.5rem;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.375rem;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 0.25rem 0;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+    .dropdown-content a:hover {
+      color: #16a34a;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block !important;
+    }
+</style>
+<body class="bg-gray-100">
+
+<!-- Toggle Button (for mobile) -->
+<button id="menuBtn" class="p-3 m-3 bg-green-600 text-white rounded-lg fixed top-4 left-4 shadow-md z-50 md:hidden">
+  ☰
+</button>
+
+<div class="flex h-screen">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-20 bg-white shadow-lg flex flex-col items-center justify-between fixed top-0 left-0 h-full transform -translate-x-full transition-transform duration-300 md:translate-x-0 z-40">
+    <div class="flex flex-col items-center space-y-6 pt-4">
+         <a href="index.html" target="_self" class="tooltip">
+        <i data-lucide="layout-dashboard" class="lucide-icon"></i>
+        <span class="tooltip-text">Overview</span>
+      </a><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="leaf" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Feeding</span>
+        <div class="dropdown-content hidden">
+          <a href="Feedplans.html">Feeding Plans</a>
+          <a href="FeedStuffs.html">Feeding Stuffs</a>
+          <a href="FeedSection.css">Feeding Section</a>
+          <a href="Staticconcentrate.html">Concentrate</a>
+          <a href="Location.html">Location</a>
+          <a href="Operator.html">Operator</a>
+          <a href="Rations.html">Shared rations</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="package" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Stock</span>
+        <div class="dropdown-content hidden">
+          <a href="WeighedIn.html">WeighedIn</a>
+          <a href="Yield.html">Yield</a>
+          <a href="Silos.html">Silos</a>
+          <a href="#">Fields</a>
+          <a href="Product.html">Products</a>
+          <a href="Drivers.html">Drivers</a>
+          <a href="#">Nir Data</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="bar-chart" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Reports</span>
+        <div class="dropdown-content hidden">
+          <a href="reports.html">Reports</a>
+          <a href="Milkdata.html">Mixdata</a>
+          <a href="usedfeed.html">Used feed</a>
+          <a href="usebyfeedsection.html">Used by feedsection</a>
+          <a href="Mixprecision.html">Mix preciosion</a>
+          <a href="Summed.html">Summed loads</a>
+          <a href="Summeddaybyday.html">Summed loads by day </a>
+        </div>
+      </div><br>
+     <a href="Milkdata.html" target="_self" class="tooltip">
+  <i data-lucide="droplet" class="lucide-icon"></i>
+  <span class="tooltip-text">Milk Data</span>
+</a><br>
+      <a href="setting.html" target="_self" class="tooltip">
+        <i data-lucide="settings" class="lucide-icon"></i>
+        <span class="tooltip-text">Settings</span>
+      </a>  
+    </div>
+    <div class="py-6 text-xs text-gray-400">
+      <span class="rotate-90 block">&copy; 2025</span>
+    </div>
+  </aside>
+
+  <!-- Products Table Component -->
+<section class="flex-1 ml-20 p-6">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+      <i data-lucide="package" class="w-6 h-6 text-blue-600"></i> Products
+    </h1>
+    <a href="Product_creat.html" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm px-4 py-2 rounded-lg transition">
+      <i data-lucide="plus-circle" class="w-4 h-4"></i> Create New
+    </a>
+  </div>
+
+  <!-- Table -->
+  <div class="bg-white shadow-lg rounded-xl overflow-auto">
+    <table class="min-w-full text-sm text-gray-700">
+      <!-- Table Head -->
+      <thead class="bg-gray-50 border-b border-gray-200">
+        <tr class="text-left text-gray-600 uppercase text-xs">
+          <th class="px-6 py-3">
+            <div class="flex items-center gap-1">
+              <i data-lucide="leaf" class="w-4 h-4 text-green-500"></i> Product Name
+            </div>
+          </th>
+          <th class="px-6 py-3">
+            <div class="flex items-center gap-1">
+              <i data-lucide="calendar" class="w-4 h-4 text-purple-500"></i> Edited On
+            </div>
+          </th>
+          <th class="px-6 py-3">
+            <div class="flex items-center gap-1">
+              <i data-lucide="user" class="w-4 h-4 text-yellow-500"></i> Edited By
+            </div>
+          </th>
+          <th class="px-6 py-3 text-center">
+            <div class="flex items-center gap-1 justify-center">
+              <i data-lucide="settings" class="w-4 h-4 text-gray-500"></i> Action
+            </div>
+          </th>
+        </tr>
+      </thead>
+
+      <!-- Table Body -->
+      <tbody class="divide-y divide-gray-100">
+        <tr class="hover:bg-gray-50 transition-all">
+          <td class="px-6 py-4 font-medium">Wheat Hay</td>
+          <td class="px-6 py-4">21/02/2020 09:43:09</td>
+          <td class="px-6 py-4">saar@maxximilk.com</td>
+          <td class="px-6 py-4 text-center">
+            <div class="flex justify-center gap-4 text-sm">
+              <a href="#" class="text-blue-600 hover:text-blue-800 flex items-center gap-1">
+                <i data-lucide="edit" class="w-4 h-4"></i> Edit
+              </a>
+              <a href="#" class="text-red-600 hover:text-red-800 flex items-center gap-1">
+                <i data-lucide="trash-2" class="w-4 h-4"></i> Delete
+              </a>
+            </div>
+          </td>
+        </tr>
+        <!-- More rows here -->
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

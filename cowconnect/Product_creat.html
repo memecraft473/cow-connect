@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Product</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+      font-size: 24px;
+      color: #333;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 10px 10px 0;
+      font-size: 16px;
+      border: none;
+      border-bottom: 2px solid #ccc;
+      background: transparent;
+      transition: 0.3s;
+    }
+
+    .form-group label {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      font-size: 16px;
+      color: #999;
+      pointer-events: none;
+      transition: 0.3s ease all;
+    }
+
+    .form-group input:focus {
+      border-bottom: 2px solid #007BFF;
+      outline: none;
+    }
+
+    .form-group input:focus + label,
+    .form-group input:not(:placeholder-shown) + label {
+      top: -14px;
+      font-size: 12px;
+      color: #007BFF;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 1rem;
+      text-align: center;
+      color: #007BFF;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: -1rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Create Product</h2>
+  <form id="productForm">
+    <div class="form-group">
+      <input type="text" id="productName" required placeholder=" " />
+      <label for="productName">Product Name</label>
+    </div>
+
+    <div class="form-group">
+      <input type="number" id="dryMatter" required placeholder=" " />
+      <label for="dryMatter">Dry Matter (%)</label>
+    </div>
+
+    <div class="form-group">
+      <input type="number" id="nitrogen" placeholder=" " />
+      <label for="nitrogen">Nitrogen (%)</label>
+    </div>
+
+    <div class="form-group">
+      <input type="number" id="phosphorus" placeholder=" " />
+      <label for="phosphorus">Phosphorus (%)</label>
+    </div>
+
+    <div class="form-group">
+      <input type="text" id="custom1" placeholder=" " />
+      <label for="custom1">Custom 1</label>
+    </div>
+
+    <div class="form-group">
+      <input type="text" id="custom2" placeholder=" " />
+      <label for="custom2">Custom 2</label>
+    </div>
+
+    <button type="submit" class="btn">Create</button>
+    <a href="Product.html" class="back-link">← Back to List</a>
+    <div class="error" id="errorMsg"></div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('productForm');
+  const errorMsg = document.getElementById('errorMsg');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const productName = document.getElementById('productName').value.trim();
+    const dryMatter = document.getElementById('dryMatter').value.trim();
+
+    if (!productName || !dryMatter) {
+      errorMsg.textContent = "Product Name and Dry Matter are required!";
+    } else {
+      errorMsg.textContent = "";
+      alert("Product created successfully!");
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>

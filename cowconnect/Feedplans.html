@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dairy Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="page2.css">
+</head>
+<body class="bg-gray-100">
+<!-- Toggle Button (for mobile) -->
+<button id="menuBtn" class="p-3 m-3 bg-green-600 text-white rounded-lg fixed top-4 left-4 shadow-md z-50 md:hidden">
+  ☰
+</button>
+
+<div class="flex h-screen">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-20 bg-white shadow-lg flex flex-col items-center justify-between fixed top-0 left-0 h-full transform -translate-x-full transition-transform duration-300 md:translate-x-0 z-40">
+    <div class="flex flex-col items-center space-y-6 pt-4">
+      <a href="index.html" target="_self" class="tooltip">
+        <i data-lucide="layout-dashboard" class="lucide-icon"></i>
+        <span class="tooltip-text">Overview</span>
+      </a><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="leaf" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Feeding</span>
+        <div class="dropdown-content hidden">
+          <a href="Feedplans.html">Feeding Plans</a>
+          <a href="FeedStuffs.html">Feeding Stuffs</a>
+          <a href="FeedSection.css">Feeding Section</a>
+          <a href="Staticconcentrate.html">Concentrate</a>
+          <a href="Location.html">Location</a>
+          <a href="Operator.html">Operator</a>
+          <a href="Rations.html">Shared rations</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="package" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Stock</span>
+        <div class="dropdown-content hidden">
+          <a href="WeighedIn.html">WeighedIn</a>
+          <a href="Yield.html">Yield</a>
+          <a href="Silos.html">Silos</a>
+          <a href="Fields.html">Fields</a>
+          <a href="Product.html">Products</a>
+          <a href="Drivers.html">Drivers</a>
+          <a href="#">Nir Data</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="bar-chart" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Reports</span>
+        <div class="dropdown-content hidden">
+          <a href="reports.html">Reports</a>
+          <a href="Milkdata.html">Mixdata</a>
+          <a href="usedfeed.html">Used feed</a>
+          <a href="usebyfeedsection.html">Used by feedsection</a>
+          <a href="Mixprecision.html">Mix preciosion</a>
+          <a href="Summed.html">Summed loads</a>
+          <a href="Summeddaybyday.html">Summed loads by day </a>
+        </div>
+      </div><br>
+     <a href="Milkdata.html" target="_self" class="tooltip">
+  <i data-lucide="droplet" class="lucide-icon"></i>
+  <span class="tooltip-text">Milk Data</span>
+</a><br>
+      <a href="setting.html" target="_self" class="tooltip">
+        <i data-lucide="settings" class="lucide-icon"></i>
+        <span class="tooltip-text">Settings</span>
+      </a>  
+    </div>
+    <div class="py-6 text-xs text-gray-400">
+      <span class="rotate-90 block">&copy; 2025</span>
+    </div>
+  </aside>
+
+  
+  
+    <!-- Main Content Area -->
+    <main class="flex-1 ml-0 md:ml-20 p-6 overflow-auto">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-blue-700"><i class="fas fa-cow mr-2 text-blue-600"></i>Feedplans</h1>
+      <a href="FeedplanCreat.html" target="_self" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition inline-block">
+  + Create New
+</a>
+
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-wrap gap-4 mb-6">
+        <select class="p-2 border border-gray-300 rounded-md text-sm">
+          <option>Feedsection</option>
+        </select>
+        <select class="p-2 border border-gray-300 rounded-md text-sm">
+          <option>Shared ration</option>
+        </select>
+        <select class="p-2 border border-gray-300 rounded-md text-sm">
+          <option>Wagon</option>
+        </select>
+        <input type="text" placeholder="Search" class="p-2 border border-gray-300 rounded-md text-sm flex-grow"/>
+        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition">Update</button>
+      </div>
+        <!-- Export Links -->
+      <div class="flex justify-end gap-4 mt-6 text-sm text-blue-600 underline">
+        <a href="#">Copy</a>
+        <a href="#">CSV</a>
+        <a href="#">Excel</a>
+        <a href="#">PDF</a>
+        <a href="#">Print</a>
+      </div><br>
+
+      <!-- Table -->
+      <div class="overflow-x-auto bg-white rounded-lg shadow">
+        <table class="min-w-full text-sm">
+          <thead class="bg-blue-100 text-blue-900">
+            <tr>
+              <th class="px-4 py-3 text-left">Name</th>
+              <th class="px-4 py-3 text-left">Created Time</th>
+              <th class="px-4 py-3 text-center">Is Pre-Mix</th>
+              <th class="px-4 py-3 text-left">Shared Ration</th>
+              <th class="px-4 py-3 text-left">Feed Sections</th>
+              <th class="px-4 py-3 text-center">%</th>
+              <th class="px-4 py-3 text-center">Load (kg)</th>
+              <th class="px-4 py-3 text-center">Period Start</th>
+              <th class="px-4 py-3 text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b hover:bg-blue-50">
+              <td class="px-4 py-3">Milking cows very Hi TMR</td>
+              <td class="px-4 py-3">11/04/2024 15:54:48</td>
+              <td class="px-4 py-3 text-center">☑️</td>
+              <td class="px-4 py-3">2 Milking cows very Hi TMR</td>
+              <td class="px-4 py-3">Group 1.4, Group 2.2</td>
+              <td class="px-4 py-3 text-center">50%, 52%</td>
+              <td class="px-4 py-3 text-center">2697</td>
+              <td class="px-4 py-3 text-center">06/04/2024</td>
+              <td class="px-4 py-3 text-center">
+  <div class="flex justify-center gap-2 flex-wrap">
+    <button class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-xs">Edit</button>
+    <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600 text-xs">Copy</button>
+    <button class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 text-xs">Delete</button>
+    <button onclick="window.print()" class="bg-gray-700 text-white px-3 py-1 rounded hover:bg-gray-900 text-xs">Print</button>
+  </div>
+</td>
+
+            </tr>
+            
+          </tbody>
+          <tbody>
+            <tr class="border-b hover:bg-blue-50">
+              <td class="px-4 py-3">Milking cows very Hi TMR</td>
+              <td class="px-4 py-3">11/04/2024 15:54:48</td>
+              <td class="px-4 py-3 text-center">☑️</td>
+              <td class="px-4 py-3">2 Milking cows very Hi TMR</td>
+              <td class="px-4 py-3">Group 1.4, Group 2.2</td>
+              <td class="px-4 py-3 text-center">50%, 52%</td>
+              <td class="px-4 py-3 text-center">2697</td>
+              <td class="px-4 py-3 text-center">06/04/2024</td>
+              <td class="px-4 py-3 text-center">
+  <div class="flex justify-center gap-2 flex-wrap">
+    <button class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-xs">Edit</button>
+    <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600 text-xs">Copy</button>
+    <button class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 text-xs">Delete</button>
+    <button onclick="window.print()" class="bg-gray-700 text-white px-3 py-1 rounded hover:bg-gray-900 text-xs">Print</button>
+  </div>
+</td>
+
+            </tr>
+            
+          </tbody>
+          <tbody>
+            <tr class="border-b hover:bg-blue-50">
+              <td class="px-4 py-3">Milking cows very Hi TMR</td>
+              <td class="px-4 py-3">11/04/2024 15:54:48</td>
+              <td class="px-4 py-3 text-center">☑️</td>
+              <td class="px-4 py-3">2 Milking cows very Hi TMR</td>
+              <td class="px-4 py-3">Group 1.4, Group 2.2</td>
+              <td class="px-4 py-3 text-center">50%, 52%</td>
+              <td class="px-4 py-3 text-center">2697</td>
+              <td class="px-4 py-3 text-center">06/04/2024</td>
+              <td class="px-4 py-3 text-center">
+  <div class="flex justify-center gap-2 flex-wrap">
+    <button class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-xs">Edit</button>
+    <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600 text-xs">Copy</button>
+    <button class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 text-xs">Delete</button>
+    <button onclick="window.print()" class="bg-gray-700 text-white px-3 py-1 rounded hover:bg-gray-900 text-xs">Print</button>
+  </div>
+</td>
+
+            </tr>
+            
+          </tbody>
+          <tbody>
+            <tr class="border-b hover:bg-blue-50">
+              <td class="px-4 py-3">Milking cows very Hi TMR</td>
+              <td class="px-4 py-3">11/04/2024 15:54:48</td>
+              <td class="px-4 py-3 text-center">☑️</td>
+              <td class="px-4 py-3">2 Milking cows very Hi TMR</td>
+              <td class="px-4 py-3">Group 1.4, Group 2.2</td>
+              <td class="px-4 py-3 text-center">50%, 52%</td>
+              <td class="px-4 py-3 text-center">2697</td>
+              <td class="px-4 py-3 text-center">06/04/2024</td>
+              <td class="px-4 py-3 text-center">
+  <div class="flex justify-center gap-2 flex-wrap">
+    <button class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-xs">Edit</button>
+    <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600 text-xs">Copy</button>
+    <button class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 text-xs">Delete</button>
+    <button onclick="window.print()" class="bg-gray-700 text-white px-3 py-1 rounded hover:bg-gray-900 text-xs">Print</button>
+  </div>
+</td>
+
+            </tr>
+            
+          </tbody>
+          <tbody>
+            <tr class="border-b hover:bg-blue-50">
+              <td class="px-4 py-3">Milking cows very Hi TMR</td>
+              <td class="px-4 py-3">11/04/2024 15:54:48</td>
+              <td class="px-4 py-3 text-center">☑️</td>
+              <td class="px-4 py-3">2 Milking cows very Hi TMR</td>
+              <td class="px-4 py-3">Group 1.4, Group 2.2</td>
+              <td class="px-4 py-3 text-center">50%, 52%</td>
+              <td class="px-4 py-3 text-center">2697</td>
+              <td class="px-4 py-3 text-center">06/04/2024</td>
+              <td class="px-4 py-3 text-center">
+  <div class="flex justify-center gap-2 flex-wrap">
+    <button class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-xs">Edit</button>
+    <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600 text-xs">Copy</button>
+    <button class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 text-xs">Delete</button>
+    <button onclick="window.print()" class="bg-gray-700 text-white px-3 py-1 rounded hover:bg-gray-900 text-xs">Print</button>
+  </div>
+</td>
+</tr>
+            
+          </tbody>
+          
+          
+        </table>
+        
+      </div>
+
+      <!-- Pagination -->
+      <div class="flex justify-center items-center gap-4 mt-6 text-sm">
+        <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 transition"><i class="fas fa-angle-left mr-1"></i> Previous</button>
+        <span class="text-blue-900">Page 1 of 5</span>
+        <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 transition">Next <i class="fas fa-angle-right ml-1"></i></button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    lucide.createIcons();
+
+    // Sidebar toggle
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+    });
+
+    // Dropdown toggles
+    document.querySelectorAll('.dropdown-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parent = btn.closest('.dropdown');
+        parent.querySelector('.dropdown-content').classList.toggle('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

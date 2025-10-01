@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FeedStuff Report</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="https://unpkg.com/lucide@latest"></script>
+   <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<style>.animate-bounce-slow {
+      animation: bounce 2s infinite;
+    }
+    .lucide-icon {
+      width: 24px;
+      height: 24px;
+      color: #4b5563;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .lucide-icon:hover {
+      color: #16a34a;
+    }
+    .tooltip {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tooltip-text {
+      position: absolute;
+      left: 3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #1f2937;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .tooltip:hover .tooltip-text {
+      opacity: 1;
+    }
+    .dropdown-content {
+      position: absolute;
+      left: 3.5rem;
+      top: 2.5rem;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.375rem;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 0.25rem 0;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+    .dropdown-content a:hover {
+      color: #16a34a;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block !important;
+    }
+      .max-w-7xl {
+    width: 100rem;
+  }
+
+  .mx-auto {
+   
+    margin-right: auto;
+  }
+</style>
+<body class="bg-gray-100">
+
+<!-- Toggle Button (for mobile) -->
+<button id="menuBtn" class="p-3 m-3 bg-green-600 text-white rounded-lg fixed top-4 left-4 shadow-md z-50 md:hidden">
+  ☰
+</button>
+
+<div class="flex h-screen">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-20 bg-white shadow-lg flex flex-col items-center justify-between fixed top-0 left-0 h-full transform -translate-x-full transition-transform duration-300 md:translate-x-0 z-40">
+    <div class="flex flex-col items-center space-y-6 pt-4">
+      <a href="index.html" target="_self" class="tooltip">
+        <i data-lucide="layout-dashboard" class="lucide-icon"></i>
+        <span class="tooltip-text">Overview</span>
+      </a><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="leaf" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Feeding</span>
+        <div class="dropdown-content hidden">
+          <a href="Feedplans.html">Feeding Plans</a>
+          <a href="FeedStuffs.html">Feeding Stuffs</a>
+          <a href="FeedSection.css">Feeding Section</a>
+          <a href="Staticconcentrate.html">Concentrate</a>
+          <a href="Location.html">Location</a>
+          <a href="Operator.html">Operator</a>
+          <a href="Rations.html">Shared rations</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="package" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Stock</span>
+        <div class="dropdown-content hidden">
+          <a href="WeighedIn.html">WeighedIn</a>
+          <a href="Yield.html">Yield</a>
+          <a href="Silos.html">Silos</a>
+          <a href="#">Fields</a>
+          <a href="Product.html">Products</a>
+          <a href="Drivers.html">Drivers</a>
+          <a href="#">Nir Data</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="bar-chart" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Reports</span>
+        <div class="dropdown-content hidden">
+          <a href="reports.html">Reports</a>
+          <a href="Milkdata.html">Mixdata</a>
+          <a href="usedfeed.html">Used feed</a>
+          <a href="usebyfeedsection.html">Used by feedsection</a>
+          <a href="Mixprecision.html">Mix preciosion</a>
+          <a href="Summed.html">Summed loads</a>
+          <a href="Summeddaybyday.html">Summed loads by day </a>
+        </div>
+      </div><br>
+     <a href="Milkdata.html" target="_self" class="tooltip">
+  <i data-lucide="droplet" class="lucide-icon"></i>
+  <span class="tooltip-text">Milk Data</span>
+</a><br>
+      <a href="setting.html" target="_self" class="tooltip">
+        <i data-lucide="settings" class="lucide-icon"></i>
+        <span class="tooltip-text">Settings</span>
+      </a>  
+    </div>
+    <div class="py-6 text-xs text-gray-400">
+      <span class="rotate-90 block">&copy; 2025</span>
+    </div>
+  </aside>
+  <div class="max-w-7xl mx-auto space-y-6">
+
+   <!-- Main content wrapper -->
+<div class="flex-1 p-6 max-w-7xl mx-auto space-y-6 overflow-auto" style="min-height: 100vh;">
+
+
+
+  <!-- Page Title -->
+  <h1 class="text-3xl font-extrabold text-gray-900 mb-6 flex items-center gap-2">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h1m4 0h13M7 16h10M7 12h8M7 8h10" />
+    </svg>
+   Used Feed
+  </h1>
+
+  <!-- Header Filters -->
+  <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div class="flex items-center gap-3" title="Filter by location">
+      <label class="font-semibold whitespace-nowrap flex items-center gap-1">
+        <span>📍</span> Location:
+      </label>
+      <select class="border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500">
+        <option>Select location</option>
+      </select>
+    </div>
+    <div class="flex items-center gap-3 flex-wrap" title="Filter by date range">
+      <label class="font-semibold flex items-center gap-1">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        From:
+      </label>
+      <input type="date" class="border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" />
+      <label class="font-semibold flex items-center gap-1">
+        To:
+      </label>
+      <input type="date" class="border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" />
+      <button class="bg-green-600 text-white px-5 py-2 rounded-md hover:bg-green-700 transition flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        Update
+      </button>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="bg-white shadow-md rounded-lg px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="flex items-center gap-2" title="Select number of records to display per page">
+      <label for="records" class="text-sm font-medium flex items-center gap-1">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+        </svg>
+        Display
+      </label>
+      <select id="records" class="border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-green-500">
+        <option>25</option>
+        <option>50</option>
+        <option>100</option>
+      </select>
+      <span class="text-sm text-gray-600">records per page</span>
+    </div>
+    <div class="flex flex-wrap gap-2" title="Search and export options">
+      <input type="text" placeholder="Search..." class="border border-gray-300 px-3 py-1.5 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <button class="bg-gray-600 text-white px-4 py-1.5 rounded hover:bg-gray-700 text-sm flex items-center gap-1" title="Copy to clipboard">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16h8M8 12h8m-8-4h8M5 20h14a2 2 0 002-2v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7a2 2 0 002 2z" />
+        </svg>
+        Copy
+      </button>
+      <button class="bg-green-600 text-white px-4 py-1.5 rounded hover:bg-green-700 text-sm flex items-center gap-1" title="Export to Excel">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-5a2 2 0 012-2h2a2 2 0 012 2v5m4 0h-6" />
+        </svg>
+        Excel
+      </button>
+      <button class="bg-red-500 text-white px-4 py-1.5 rounded hover:bg-red-600 text-sm flex items-center gap-1" title="Export to PDF">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 16h.01" />
+        </svg>
+        PDF
+      </button>
+      <button class="bg-indigo-600 text-white px-4 py-1.5 rounded hover:bg-indigo-700 text-sm flex items-center gap-1" title="Print table">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9v6h12V9" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 15v3h12v-3" />
+        </svg>
+        Print
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="overflow-x-auto bg-white rounded-xl shadow-md">
+    <table class="min-w-full divide-y divide-gray-300 text-sm">
+      <thead class="bg-gray-100 sticky top-0 z-10">
+        <tr>
+          <th class="px-4 py-2 font-bold text-left">FeedStuff</th>
+          <th class="px-4 py-2 text-left">Premix</th>
+          <th class="px-4 py-2 text-left">Cows kg</th>
+          <th class="px-4 py-2 text-left">DryCows kg</th>
+          <th class="px-4 py-2 text-left">Fresh cows kg</th>
+          <th class="px-4 py-2 text-left">Old cows kg</th>
+          <th class="px-4 py-2 text-left">Heifers kg</th>
+          <th class="px-4 py-2 text-left">Bulls kg</th>
+          <th class="px-4 py-2 text-left">Calfs kg</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <tr class="hover:bg-gray-50 cursor-pointer transition">
+          <td class="px-4 py-2 font-medium text-green-700">Corn Silage</td>
+          <td class="px-4 py-2 text-gray-700">0</td>
+          <td class="px-4 py-2 text-gray-700">0</td>
+          <td class="px-4 py-2 text-gray-700">1,176</td>
+          <td class="px-4 py-2 text-gray-700">0</td>
+          <td class="px-4 py-2 text-gray-700">0</td>
+          <td class="px-4 py-2 text-gray-700">5,263</td>
+          <td class="px-4 py-2 text-gray-700">0</td>
+          <td class="px-4 py-2 text-gray-700">0</td>
+        </tr>
+        <!-- Add more rows here -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex justify-center items-center gap-6 mt-6" role="navigation" aria-label="Pagination Navigation">
+    <button class="px-4 py-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 disabled:opacity-50 flex items-center gap-1" disabled aria-disabled="true" aria-label="Previous Page">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+      Previous
+    </button>
+    <span class="text-sm text-gray-600" aria-live="polite" aria-atomic="true">Page <strong>1</strong> of <strong>5</strong></span>
+    <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 flex items-center gap-1" aria-label="Next Page">
+      Next
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+</div>
+
+  </div>
+
+  <script>
+    // Toggle sidebar for mobile
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+    });
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+    </script>
+</body>
+</html>

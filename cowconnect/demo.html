@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Manager - WeighedIn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --accent: #2563eb;
+    }
+    .main-content {
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+    .form-row,
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 p-10">
+
+  <!-- Inventory Manager -->
+  <div class="main-content">
+    <div class="container">
+      <h2 class="text-xl font-bold mb-4">Inventory Manager</h2>
+
+      <form id="stockForm" class="form-row" autocomplete="off">
+        <input type="text" id="stockName" value="Wheat Straw" required class="border p-2 rounded-md" />
+        <select id="customer" class="border p-2 rounded-md">
+          <option>Customer A</option>
+          <option>Customer B</option>
+          <option>Customer C</option>
+        </select>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md">Save</button>
+      </form>
+
+      <div class="actions-row items-center">
+        <button id="createNewBtn" type="button"
+          class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">+ Create New</button>
+
+        <div class="flex items-center gap-2">
+          Show
+          <select id="perPage" class="border p-1 rounded-md">
+            <option>25</option>
+            <option>50</option>
+            <option>100</option>
+          </select>
+          entries
+        </div>
+
+        <input type="text" id="searchInput" placeholder="Search..." class="border p-2 rounded-md flex-1" />
+
+        <div class="export-btns flex gap-2">
+          <button type="button" onclick="exportTable('copy')" class="bg-gray-200 px-3 py-1 rounded">Copy</button>
+          <button type="button" onclick="exportTable('csv')" class="bg-gray-200 px-3 py-1 rounded">CSV</button>
+          <button type="button" onclick="exportTable('excel')" class="bg-gray-200 px-3 py-1 rounded">Excel</button>
+          <button type="button" onclick="exportTable('pdf')" class="bg-gray-200 px-3 py-1 rounded">PDF</button>
+          <button type="button" onclick="window.print()" class="bg-gray-200 px-3 py-1 rounded">Print</button>
+        </div>
+      </div>
+
+      <div class="form-row add-event-row" style="margin-bottom:10px;">
+        <input type="date" id="eventDate" class="border p-2 rounded-md" />
+        <input type="text" id="eventText" placeholder="Text" class="border p-2 rounded-md" />
+        <input type="number" id="eventKg" placeholder="Kg" min="1" class="border p-2 rounded-md" />
+        <button type="button" id="addEventBtn" style="background:var(--accent);" class="text-white px-4 py-2 rounded-md">Add</button>
+      </div>
+
+      <table id="eventsTable">
+        <thead>
+          <tr class="bg-gray-200">
+            <th>Date</th>
+            <th>Text</th>
+            <th>Kg</th>
+            <th>Edit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Events will be rendered here -->
+        </tbody>
+      </table>
+
+      <div class="pagination mt-4">
+        <span id="pageInfo">Page 1</span>
+        <div class="flex gap-2">
+          <button id="prevPageBtn" class="px-4 py-1 bg-gray-300 rounded">Previous</button>
+          <button id="nextPageBtn" class="px-4 py-1 bg-gray-300 rounded">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Background -->
+  <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <!-- Modal Box -->
+    <div class="bg-white p-8 rounded-2xl shadow-xl max-w-xl w-full relative">
+      <h2 class="text-xl font-semibold mb-4">WeighedIn</h2>
+
+      <form class="space-y-4">
+        <div>
+          <label class="block font-medium">Stock</label>
+          <select class="w-full border border-gray-300 rounded-lg p-2">
+            <option>Wheat Straw</option>
+            <option>Rice Husk</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-medium">Field</label>
+          <select class="w-full border border-gray-300 rounded-lg p-2">
+            <option>Select Field</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-medium">Customer</label>
+          <select class="w-full border border-gray-300 rounded-lg p-2">
+            <option>Select Customer</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-medium">Product</label>
+          <select class="w-full border border-gray-300 rounded-lg p-2">
+            <option>Select Product</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4">
+          <div>
+            <label class="block font-medium">Tara</label>
+            <input type="number" value="0" class="w-full border border-gray-300 rounded-lg p-2" />
+          </div>
+          <div>
+            <label class="block font-medium">Gross</label>
+            <input type="number" value="0" class="w-full border border-gray-300 rounded-lg p-2" />
+          </div>
+          <div>
+            <label class="block font-medium">Net</label>
+            <input type="number" value="0" class="w-full border border-gray-300 rounded-lg p-2" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-medium">Date</label>
+          <input type="date" class="w-full border border-gray-300 rounded-lg p-2" value="2025-05-21" />
+        </div>
+
+        <div class="flex justify-between mt-6">
+          <button type="button" id="cancelBtn" class="text-gray-500 hover:underline">Cancel</button>
+          <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("modal");
+    const openBtn = document.getElementById("createNewBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+
+    openBtn.addEventListener("click", () => {
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    // Placeholder function for exportTable
+    function exportTable(format) {
+      alert("Export as " + format.toUpperCase() + " is not implemented in this demo.");
+    }
+  </script>
+</body>
+</html>

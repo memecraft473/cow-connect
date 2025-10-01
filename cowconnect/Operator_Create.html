@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Operator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md relative">
+    <!-- Back to List -->
+    <a href="Operator.html" class="absolute top-4 right-4 text-sm text-blue-500 hover:underline">
+      <i class="fas fa-arrow-left mr-1"></i> Back to List
+    </a>
+
+    <!-- Heading -->
+    <div class="mb-6 flex items-center space-x-3">
+      <i class="fas fa-user-cog text-xl text-blue-600"></i>
+      <h2 class="text-2xl font-semibold text-gray-700">Create Operator</h2>
+    </div>
+
+    <!-- Input Field -->
+    <div class="mb-6">
+      <label class="block text-gray-600 mb-2">Operator Name</label>
+      <div class="relative">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+          <i class="fas fa-user"></i>
+        </span>
+        <input type="text" placeholder="Enter operator name" class="pl-10 pr-4 py-2 w-full border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" />
+      </div>
+    </div>
+
+    <!-- Create Button -->
+    <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition flex items-center justify-center">
+      <i class="fas fa-plus mr-2"></i> Create
+    </button>
+  </div>
+
+</body>
+</html>

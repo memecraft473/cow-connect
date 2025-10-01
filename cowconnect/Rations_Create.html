@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Feedplan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white shadow-lg rounded-xl w-full max-w-3xl p-8">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-semibold text-gray-700">➕ Create Feedplan</h2>
+      <a href="Rations.html" class="text-blue-600 hover:underline text-sm">← Back to List</a>
+    </div>
+
+    <form class="space-y-6">
+      <div>
+        <label for="name" class="block text-gray-600 font-medium mb-1">Name</label>
+        <input type="text" id="name" name="name"
+               class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-green-500 focus:outline-none shadow-sm"
+               placeholder="Enter feedplan name" required>
+      </div>
+
+      <div class="flex items-center">
+        <input type="checkbox" id="isPremix" name="isPremix"
+               class="w-5 h-5 text-green-600 border-gray-300 rounded focus:ring-green-500">
+        <label for="isPremix" class="ml-2 text-gray-600 font-medium">Is PreMix</label>
+      </div>
+
+      <div class="text-right">
+        <button type="submit"
+                class="bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow-md transition">
+          Create
+        </button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

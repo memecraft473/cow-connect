@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drymatter Chart</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-colorschemes"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- DataTables + Buttons extension -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.3.6/css/buttons.dataTables.min.css">
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+
+  <style>
+    .animate-bounce-slow {
+      animation: bounce 2s infinite;
+    }
+    .lucide-icon {
+      width: 24px;
+      height: 24px;
+      color: #4b5563;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .lucide-icon:hover {
+      color: #16a34a;
+    }
+    .tooltip {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tooltip-text {
+      position: absolute;
+      left: 3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #1f2937;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .tooltip:hover .tooltip-text {
+      opacity: 1;
+    }
+    .dropdown-content {
+      position: absolute;
+      left: 3.5rem;
+      top: 2.5rem;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.375rem;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 0.25rem 0;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+    .dropdown-content a:hover {
+      color: #16a34a;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block !important;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+  <!-- Toggle Button (for mobile) -->
+  <button id="menuBtn" class="p-3 m-3 bg-green-600 text-white rounded-lg fixed top-4 left-4 shadow-md z-50 md:hidden">
+    ☰
+  </button>
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-20 bg-white shadow-lg flex flex-col items-center justify-between fixed top-0 left-0 h-full transform -translate-x-full transition-transform duration-300 md:translate-x-0 z-40">
+      <div class="flex flex-col items-center space-y-6 pt-4">
+        <a href="index.html" target="_self" class="tooltip">
+        <i data-lucide="layout-dashboard" class="lucide-icon"></i>
+        <span class="tooltip-text">Overview</span>
+      </a><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="leaf" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Feeding</span>
+        <div class="dropdown-content hidden">
+          <a href="Feedplans.html">Feeding Plans</a>
+          <a href="FeedStuffs.html">Feeding Stuffs</a>
+          <a href="FeedSection.css">Feeding Section</a>
+          <a href="Staticconcentrate.html">Concentrate</a>
+          <a href="Location.html">Location</a>
+          <a href="Operator.html">Operator</a>
+          <a href="Rations.html">Shared rations</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="package" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Stock</span>
+        <div class="dropdown-content hidden">
+          <a href="WeighedIn.html">WeighedIn</a>
+          <a href="Yield.html">Yield</a>
+          <a href="Silos.html">Silos</a>
+          <a href="#">Fields</a>
+          <a href="Product.html">Products</a>
+          <a href="Drivers.html">Drivers</a>
+          <a href="#">Nir Data</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="bar-chart" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Reports</span>
+        <div class="dropdown-content hidden">
+          <a href="reports.html">Reports</a>
+          <a href="Milkdata.html">Mixdata</a>
+          <a href="usedfeed.html">Used feed</a>
+          <a href="usebyfeedsection.html">Used by feedsection</a>
+          <a href="Mixprecision.html">Mix preciosion</a>
+          <a href="Summed.html">Summed loads</a>
+          <a href="Summeddaybyday.html">Summed loads by day </a>
+        </div>
+      </div><br>
+     <a href="Milkdata.html" target="_self" class="tooltip">
+  <i data-lucide="droplet" class="lucide-icon"></i>
+  <span class="tooltip-text">Milk Data</span>
+</a><br>
+      <a href="setting.html" target="_self" class="tooltip">
+        <i data-lucide="settings" class="lucide-icon"></i>
+        <span class="tooltip-text">Settings</span>
+      </a>  
+    </div>
+      <div class="py-6 text-xs text-gray-400">
+        <span class="rotate-90 block">&copy; 2025</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 ml-20 overflow-auto">
+      <h1 class="text-xl font-semibold mb-4">Drymatter pr day cows</h1>
+      <canvas id="drymatterChart" height="100"></canvas>
+
+       <!-- Table Section -->
+      <div class="bg-white p-4 rounded-lg shadow overflow-auto">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-lg font-semibold">Feed Details</h2>
+          <div class="space-x-2">
+            <button class="px-3 py-1 bg-blue-500 text-white rounded">Copy</button>
+            <button class="px-3 py-1 bg-green-500 text-white rounded">CSV</button>
+            <button class="px-3 py-1 bg-yellow-500 text-white rounded">Excel</button>
+            <button class="px-3 py-1 bg-red-500 text-white rounded">PDF</button>
+          </div>
+        </div>
+        <table class="min-w-full text-sm text-left">
+          <thead>
+            <tr class="bg-gray-200">
+              <th class="p-2">Feedsection</th>
+              <th class="p-2">Number of animals</th>
+              <th class="p-2">Kg Wet yesterday</th>
+              <th class="p-2">Kg Wet per animal</th>
+              <th class="p-2">Kg Dry per animal yesterday</th>
+              <th class="p-2">3d per animal avg</th>
+              <th class="p-2">Planned drymatter per animal</th>
+              <th class="p-2">Residual yesterday</th>
+              <th class="p-2">Residual pct yesterday</th>
+              <th class="p-2">Actual drymatter</th>
+              <th class="p-2">MilkPerCow</th>
+              <th class="p-2">FeedEff</th>
+              <th class="p-2">CostPerCow</th>
+              <th class="p-2">CostPerKgDm</th>
+              <th class="p-2">CostPerKgECM</th>
+              <th class="p-2">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+            <tr>
+              <td class="p-2">Group 1.1</td>
+              <td class="p-2">100</td>
+              <td class="p-2">4776.00</td>
+              <td class="p-2">47.76</td>
+              <td class="p-2">24.12</td>
+              <td class="p-2">23.43</td>
+              <td class="p-2">13.57</td>
+              <td class="p-2">39.00</td>
+              <td class="p-2">0.79</td>
+              <td class="p-2">23.93</td>
+              <td class="p-2">0.00</td>
+              <td class="p-2">0.00</td>
+              <td class="p-2">645.56</td>
+              <td class="p-2">26.98</td>
+              <td class="p-2">0.00</td>
+                          <td class="p-2 text-blue-600 cursor-pointer">
+  <a href="reportsDetail.html" class="hover:underline">Details</a>
+</td>
+            </tr>
+            <!-- Repeat for other rows as needed -->
+                <tr>
+              <td class="p-2">Group 1.1</td>
+              <td class="p-2">100</td>
+              <td class="p-2">4776.00</td>
+              <td class="p-2">47.76</td>
+              <td class="p-2">24.12</td>
+              <td class="p-2">23.43</td>
+              <td class="p-2">13.57</td>
+              <td class="p-2">39.00</td>
+              <td class="p-2">0.79</td>
+              <td class="p-2">23.93</td>
+              <td class="p-2">0.00</td>
+              <td class="p-2">0.00</td>
+              <td class="p-2">645.56</td>
+              <td class="p-2">26.98</td>
+              <td class="p-2">0.00</td>
+                       <td class="p-2 text-blue-600 cursor-pointer">
+  <a href="reportsDetail.html" class="hover:underline">Details</a>
+</td>
+            </tr>
+               <tr>
+              <td class="p-2">Group 1.1</td>
+              <td class="p-2">100</td>
+              <td class="p-2">4776.00</td>
+              <td class="p-2">47.76</td>
+              <td class="p-2">24.12</td>
+              <td class="p-2">23.43</td>
+              <td class="p-2">13.57</td>
+              <td class="p-2">39.00</td>
+              <td class="p-2">0.79</td>
+              <td class="p-2">23.93</td>
+              <td class="p-2">0.00</td>
+              <td class="p-2">0.00</td>
+              <td class="p-2">645.56</td>
+              <td class="p-2">26.98</td>
+              <td class="p-2">0.00</td>
+                           <td class="p-2 text-blue-600 cursor-pointer">
+  <a href="reportsDetail.html" class="hover:underline">Details</a>
+</td>
+            </tr>
+               <tr>
+              <td class="p-2">Group 1.1</td>
+              <td class="p-2">100</td>
+              <td class="p-2">4776.00</td>
+              <td class="p-2">47.76</td>
+              <td class="p-2">24.12</td>
+              <td class="p-2">23.43</td>
+              <td class="p-2">13.57</td>
+              <td class="p-2">39.00</td>
+              <td class="p-2">0.79</td>
+              <td class="p-2">23.93</td>
+              <td class="p-2">0.00</td>
+              <td class="p-2">0.00</td>
+              <td class="p-2">645.56</td>
+              <td class="p-2">26.98</td>
+              <td class="p-2">0.00</td>
+             <td class="p-2 text-blue-600 cursor-pointer">
+  <a href="reportsDetail.html" class="hover:underline">Details</a>
+</td>
+
+            </tr>
+               <tr>
+              <td class="p-2">Group 1.1</td>
+              <td class="p-2">100</td>
+              <td class="p-2">4776.00</td>
+              <td class="p-2">47.76</td>
+              <td class="p-2">24.12</td>
+              <td class="p-2">23.43</td>
+              <td class="p-2">13.57</td>
+              <td class="p-2">39.00</td>
+              <td class="p-2">0.79</td>
+              <td class="p-2">23.93</td>
+              <td class="p-2">0.00</td>
+              <td class="p-2">0.00</td>
+              <td class="p-2">645.56</td>
+              <td class="p-2">26.98</td>
+              <td class="p-2">0.00</td>
+                           <td class="p-2 text-blue-600 cursor-pointer">
+  <a href="reportsDetail.html" class="hover:underline">Details</a>
+</td>
+            </tr>
+               <tr>
+              <td class="p-2">Group 1.1</td>
+              <td class="p-2">100</td>
+              <td class="p-2">4776.00</td>
+              <td class="p-2">47.76</td>
+              <td class="p-2">24.12</td>
+              <td class="p-2">23.43</td>
+              <td class="p-2">13.57</td>
+              <td class="p-2">39.00</td>
+              <td class="p-2">0.79</td>
+              <td class="p-2">23.93</td>
+              <td class="p-2">0.00</td>
+              <td class="p-2">0.00</td>
+              <td class="p-2">645.56</td>
+              <td class="p-2">26.98</td>
+              <td class="p-2">0.00</td>
+                        <td class="p-2 text-blue-600 cursor-pointer">
+  <a href="reportsDetail.html" class="hover:underline">Details</a>
+</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+        <section>
+        <h2 class="text-xl font-semibold mb-4">Drymatter pr day drycows</h2>
+        <canvas id="chartDryCows" height="100"></canvas>
+        </section>
+
+
+        <!-- Dry Cows Feed Data Table -->
+<section class="mt-10 bg-white shadow-lg rounded-xl p-6">
+  <h2 class="text-2xl font-semibold mb-4 text-gray-700">Dry Cows Feed Data</h2>
+  <!-- Lucide icons CDN (optional for icons) -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<div class="flex flex-wrap gap-2 mb-4">
+  <button class="flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white text-sm px-4 py-2 rounded-md shadow">
+    <i data-lucide="copy"></i> Copy
+  </button>
+  <button class="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white text-sm px-4 py-2 rounded-md shadow">
+    <i data-lucide="file-text"></i> CSV
+  </button>
+  <button class="flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white text-sm px-4 py-2 rounded-md shadow">
+    <i data-lucide="file-spreadsheet"></i> Excel
+  </button>
+  <button class="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white text-sm px-4 py-2 rounded-md shadow">
+    <i data-lucide="file-pie-chart"></i> PDF
+  </button>
+</div>
+
+<script>
+  lucide.createIcons(); // Activate icons
+</script>
+
+  
+  <div class="overflow-x-auto">
+    <table id="dryCowsTable" class="min-w-full border rounded-md text-sm text-left text-gray-700">
+      <thead class="bg-gray-100 text-gray-600 uppercase tracking-wider">
+        <tr>
+          <th class="p-3">Feedsection</th>
+          <th class="p-3">Number of animals</th>
+          <th class="p-3">Kg Wet yesterday</th>
+          <th class="p-3">Kg Dry per animal yesterday</th>
+          <th class="p-3">3d per animal avg</th>
+          <th class="p-3">Planned drymatter per animal</th>
+          <th class="p-3">Residual yesterday</th>
+          <th class="p-3">Residual % yesterday</th>
+          <th class="p-3">Actual drymatter</th>
+<th class="p-2">Action</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <tr class="hover:bg-gray-50">
+          <td class="p-3">Group 1.31</td><td class="p-3">60</td><td class="p-3">1593.00</td><td class="p-3">13.27</td><td class="p-3">13.06</td><td class="p-3">13.39</td><td class="p-3">0.00</td><td class="p-3">0.00</td><td class="p-3">13.27</td>
+          <td class="p-3"><a href="reportsDetail.html" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-xs">Details</a></td>
+        </tr>
+        <tr class="hover:bg-gray-50">
+          <td class="p-3">Group 1.32</td><td class="p-3">16</td><td class="p-3">400.00</td><td class="p-3">12.44</td><td class="p-3">13.00</td><td class="p-3">13.22</td><td class="p-3">0.00</td><td class="p-3">0.00</td><td class="p-3">12.44</td>
+          <td class="p-3"><a href="reportsDetail.html" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-xs">Details</a></td>
+        </tr>
+        <tr class="hover:bg-gray-50">
+          <td class="p-3">Group 1.52</td><td class="p-3">53</td><td class="p-3">1064.00</td><td class="p-3">9.55</td><td class="p-3">9.27</td><td class="p-3">9.11</td><td class="p-3">0.00</td><td class="p-3">0.00</td><td class="p-3">9.55</td>
+          <td class="p-3"><a href="reportsDetail.html" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-xs">Details</a></td>
+        </tr>
+        <tr class="hover:bg-gray-50">
+          <td class="p-3">Group 4.11</td><td class="p-3">19</td><td class="p-3">308.00</td><td class="p-3">8.00</td><td class="p-3">7.93</td><td class="p-3">7.60</td><td class="p-3">0.00</td><td class="p-3">0.00</td><td class="p-3">8.00</td>
+          <td class="p-3"><a href="reportsDetail.html" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-xs">Details</a></td>
+        </tr>
+        <tr class="hover:bg-gray-50">
+          <td class="p-3">Group 4.8</td><td class="p-3">36</td><td class="p-3">493.00</td><td class="p-3">8.06</td><td class="p-3">8.14</td><td class="p-3">9.73</td><td class="p-3">0.00</td><td class="p-3">0.00</td><td class="p-3">8.06</td>
+          <td class="p-3"><a href="reportsDetail.html" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-xs">Details</a></td>
+        </tr>
+        <tr class="hover:bg-gray-50">
+          <td class="p-3">Group 4.9</td><td class="p-3">22</td><td class="p-3">329.00</td><td class="p-3">7.36</td><td class="p-3">7.68</td><td class="p-3">7.75</td><td class="p-3">0.00</td><td class="p-3">0.00</td><td class="p-3">7.36</td>
+          <td class="p-3"><a href="reportsDetail.html" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-xs">Details</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+  <div class="bg-white p-6 rounded-lg shadow">
+    <h2 class="text-xl font-semibold mb-4">Drymatter per Day Heifers</h2>
+    <canvas id="heiferChart" class="w-full h-96"></canvas>
+  </div>
+
+
+
+  <!-- Container -->
+<div class="bg-white shadow-lg rounded-lg p-4 overflow-x-auto">
+  
+  <!-- Top Bar with Title and Export Buttons -->
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-lg font-semibold text-gray-700">Feed Data Table</h2>
+    <div class="space-x-2">
+      <button class="bg-green-500 hover:bg-green-600 text-white text-xs px-3 py-1 rounded-md shadow">
+        CSV
+      </button>
+      <button class="bg-blue-500 hover:bg-blue-600 text-white text-xs px-3 py-1 rounded-md shadow">
+        Excel
+      </button>
+      <button class="bg-red-500 hover:bg-red-600 text-white text-xs px-3 py-1 rounded-md shadow">
+        PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <table class="min-w-full table-auto text-sm text-left text-gray-700 border border-gray-200">
+    <thead class="bg-gray-100 text-xs font-semibold uppercase text-gray-600">
+      <tr>
+        <th class="px-4 py-2 border">Feedsection</th>
+        <th class="px-4 py-2 border"># Animals</th>
+        <th class="px-4 py-2 border">Kg Wet</th>
+        <th class="px-4 py-2 border">Kg Dry/Animal</th>
+        <th class="px-4 py-2 border">3d Avg</th>
+        <th class="px-4 py-2 border">Planned</th>
+        <th class="px-4 py-2 border">Residual</th>
+        <th class="px-4 py-2 border">Residual %</th>
+        <th class="px-4 py-2 border">Actual DM</th>
+        <th class="px-4 py-2 border text-right">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b hover:bg-gray-50">
+        <td class="px-4 py-2 border">Group 1.61</td>
+        <td class="px-4 py-2 border">0</td>
+        <td class="px-4 py-2 border">15.00</td>
+        <td class="px-4 py-2 border">0.00</td>
+        <td class="px-4 py-2 border">0.00</td>
+        <td class="px-4 py-2 border">-</td>
+        <td class="px-4 py-2 border">0.00</td>
+        <td class="px-4 py-2 border">0.00</td>
+        <td class="px-4 py-2 border">0.00</td>
+        <td class="px-4 py-2 border text-right">
+          <a href="reportsDetail.html" class="text-blue-600 hover:underline">Details</a>
+        </td>
+      </tr>
+      <tr class="border-b hover:bg-gray-50">
+        <td class="px-4 py-2 border">Group 1.62</td>
+        <td class="px-4 py-2 border">43</td>
+        <td class="px-4 py-2 border">800.00</td>
+        <td class="px-4 py-2 border">10.95</td>
+        <td class="px-4 py-2 border">10.64</td>
+        <td class="px-4 py-2 border">10.65</td>
+        <td class="px-4 py-2 border">0.00</td>
+        <td class="px-4 py-2 border">0.00</td>
+        <td class="px-4 py-2 border">10.95</td>
+        <td class="px-4 py-2 border text-right">
+          <a href="reports.html" class="text-blue-600 hover:underline">Details</a>
+        </td>
+      </tr>
+      <!-- Add more rows as needed -->
+    </tbody>
+  </table>
+</div>
+
+    </main>
+  </div>
+ <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+  <script>
+  lucide.createIcons();
+
+  // Chart 1: Drymatter Chart
+  const ctx = document.getElementById('drymatterChart').getContext('2d');
+
+  const labels = Array.from({ length: 30 }, (_, i) => `May ${i + 1}`);
+  const datasets = [
+    'Group 1.1', 'Group 1.2', 'Group 1.21', 'Group 1.4', 'Group 2.2',
+    'Group 1.5', 'Group 6.9', 'Hospital', 'Group 2.1', 'Group 1.7'
+  ].map((group, index) => ({
+    label: group,
+    data: Array.from({ length: 30 }, () => Math.floor(Math.random() * 30) + 10),
+    borderWidth: 2,
+    fill: false,
+    tension: 0.4
+  }));
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top',
+        },
+        title: {
+          display: false
+        }
+      },
+      scales: {
+        y: {
+          min: 0,
+          max: 50,
+          ticks: {
+            stepSize: 10
+          }
+        }
+      }
+    }
+  });
+
+  // Chart 2: Dry Cows Chart
+  new Chart(document.getElementById('chartDryCows'), {
+    type: 'line',
+    data: {
+      labels: ["Apr 22", "Apr 23", "Apr 24", "Apr 25", "Apr 26", "Apr 27", "Apr 28"],
+      datasets: [
+        {
+          label: "Group 1.52",
+          borderColor: "#facc15",
+          data: [8, 7, 5, 6, 9, 8, 9],
+          fill: false,
+        },
+        {
+          label: "Group 4.8",
+          borderColor: "#60a5fa",
+          data: [7, 6, 5, 7, 7, 8, 8],
+          fill: false,
+        },
+        {
+          label: "Group 4.11",
+          borderColor: "#a855f7",
+          data: [5, 5, 4, 5, 6, 7, 8],
+          fill: false,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'top' },
+        title: { display: true, text: 'Drymatter pr day drycows' }
+      }
+    }
+  });
+
+  // Chart 3: Heifer Chart
+  new Chart(document.getElementById('heiferChart'), {
+    type: 'line',
+    data: {
+      labels: [
+        'Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26',
+        'Apr 27', 'Apr 28', 'Apr 29', 'Apr 30', 'May 01',
+        'May 02', 'May 03', 'May 04', 'May 05', 'May 06',
+        'May 07', 'May 08', 'May 09', 'May 10', 'May 11',
+        'May 12', 'May 13', 'May 14', 'May 15', 'May 16',
+        'May 17', 'May 18', 'May 19', 'May 20'
+      ],
+      datasets: [
+        {
+          label: "Group 1.8",
+          borderColor: "#fde047",
+          data: [9, 8, 10, 9, 8, 10, 9, 10, 8, 15, 9, 10, 8, 9, 10, 11, 10, 9, 10, 8, 9, 10, 9, 8, 10, 9, 8, 9, 10],
+          fill: false,
+        },
+        {
+          label: "Group 4.4",
+          borderColor: "#86efac",
+          data: [7, 7, 8, 7, 7, 7, 6, 7, 8, 16, 8, 7, 8, 9, 9, 8, 8, 9, 7, 8, 8, 9, 7, 8, 9, 9, 7, 8, 9],
+          fill: false,
+        },
+        {
+          label: "Pre-Q Heifer",
+          borderColor: "#c084fc",
+          data: [6, 6, 5, 6, 6, 5, 6, 5, 6, 15, 6, 6, 5, 6, 6, 5, 6, 5, 6, 5, 6, 6, 5, 6, 6, 6, 6, 5, 6],
+          fill: false,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'top' },
+        title: { display: true, text: 'Drymatter pr day heifers' }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

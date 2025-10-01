@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FeedStuffs Dashboard</title>
+  <link rel="stylesheet" href="FeedStuffs.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+<!-- Toggle Button for Mobile -->
+<button id="menuBtn" class="p-3 m-3 bg-green-600 text-white rounded-lg fixed top-4 left-4 shadow-md z-50 md:hidden">
+  ☰
+</button>
+
+<div class="flex h-screen">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-20 bg-white shadow-lg flex flex-col items-center justify-between fixed top-0 left-0 h-full transform -translate-x-full transition-transform duration-300 md:translate-x-0 z-40">
+    <div class="flex flex-col items-center space-y-6 pt-4">
+          <a href="index.html" target="_self" class="tooltip">
+        <i data-lucide="layout-dashboard" class="lucide-icon"></i>
+        <span class="tooltip-text">Overview</span>
+      </a><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="leaf" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Feeding</span>
+        <div class="dropdown-content hidden">
+          <a href="Feedplans.html">Feeding Plans</a>
+          <a href="FeedStuffs.html">Feeding Stuffs</a>
+          <a href="FeedSection.css">Feeding Section</a>
+          <a href="Staticconcentrate.html">Concentrate</a>
+          <a href="Location.html">Location</a>
+          <a href="Operator.html">Operator</a>
+          <a href="Rations.html">Shared rations</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="package" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Stock</span>
+        <div class="dropdown-content hidden">
+          <a href="WeighedIn.html">WeighedIn</a>
+          <a href="Yield.html">Yield</a>
+          <a href="Silos.html">Silos</a>
+          <a href="Fields.html">Fields</a>
+          <a href="Product.html">Products</a>
+          <a href="Drivers.html">Drivers</a>
+          <a href="#">Nir Data</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="bar-chart" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Reports</span>
+        <div class="dropdown-content hidden">
+          <a href="reports.html">Reports</a>
+          <a href="Milkdata.html">Mixdata</a>
+          <a href="usedfeed.html">Used feed</a>
+          <a href="usebyfeedsection.html">Used by feedsection</a>
+          <a href="Mixprecision.html">Mix preciosion</a>
+          <a href="Summed.html">Summed loads</a>
+          <a href="Summeddaybyday.html">Summed loads by day </a>
+        </div>
+      </div><br>
+     <a href="Milkdata.html" target="_self" class="tooltip">
+  <i data-lucide="droplet" class="lucide-icon"></i>
+  <span class="tooltip-text">Milk Data</span>
+</a><br>
+      <a href="setting.html" target="_self" class="tooltip">
+        <i data-lucide="settings" class="lucide-icon"></i>
+        <span class="tooltip-text">Settings</span>
+      </a>  
+    </div>
+    <div class="py-6 text-xs text-gray-400">
+      <span class="rotate-90 block">&copy; 2025</span>
+    </div>
+  </aside>
+
+<!-- Main Content -->
+<main class="main-content">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold text-gray-700">FeedStuffs</h1>
+    <a href="FeedStuffsCreat.html" target="_self"  class="bg-green-600 text-white px-4 py-2 rounded-lg shadow hover:bg-green-700 transition">
+      + Create New
+    </a>
+  </div>
+
+  <div class="overflow-x-auto bg-white p-4 rounded-lg shadow">
+    <table class="feed-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Drymatter</th>
+          <th>Price</th>
+          <th>Type</th>
+          <th>Stock</th>
+          <th>Used Yday</th>
+          <th>7-Day Avg</th>
+          <th>Edited By</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Corn Silage</td>
+          <td>30%</td>
+          <td>₹1200</td>
+          <td>Silage</td>
+          <td>2200 kg</td>
+          <td>340 kg</td>
+          <td>327 kg</td>
+          <td>Admin</td>
+          <td class="action-icons">
+            <i data-lucide="pencil" class="lucide-icon"></i>
+            <i data-lucide="trash" class="lucide-icon"></i>
+          </td>
+        </tr>
+        <!-- Add more rows -->
+         <tr>
+          <td>Corn Silage</td>
+          <td>30%</td>
+          <td>₹1200</td>
+          <td>Silage</td>
+          <td>2200 kg</td>
+          <td>340 kg</td>
+          <td>327 kg</td>
+          <td>Admin</td>
+          <td class="action-icons">
+            <i data-lucide="pencil" class="lucide-icon"></i>
+            <i data-lucide="trash" class="lucide-icon"></i>
+          </td>
+        </tr>
+        <tr>
+          <td>Corn Silage</td>
+          <td>30%</td>
+          <td>₹1200</td>
+          <td>Silage</td>
+          <td>2200 kg</td>
+          <td>340 kg</td>
+          <td>327 kg</td>
+          <td>Admin</td>
+          <td class="action-icons">
+            <i data-lucide="pencil" class="lucide-icon"></i>
+            <i data-lucide="trash" class="lucide-icon"></i>
+          </td>
+        </tr>
+        <tr>
+          <td>Corn Silage</td>
+          <td>30%</td>
+          <td>₹1200</td>
+          <td>Silage</td>
+          <td>2200 kg</td>
+          <td>340 kg</td>
+          <td>327 kg</td>
+          <td>Admin</td>
+          <td class="action-icons">
+            <i data-lucide="pencil" class="lucide-icon"></i>
+            <i data-lucide="trash" class="lucide-icon"></i>
+          </td>
+        </tr>
+        <tr>
+          <td>Corn Silage</td>
+          <td>30%</td>
+          <td>₹1200</td>
+          <td>Silage</td>
+          <td>2200 kg</td>
+          <td>340 kg</td>
+          <td>327 kg</td>
+          <td>Admin</td>
+          <td class="action-icons">
+            <i data-lucide="pencil" class="lucide-icon"></i>
+            <i data-lucide="trash" class="lucide-icon"></i>
+          </td>
+        </tr>
+        <tr>
+          <td>Corn Silage</td>
+          <td>30%</td>
+          <td>₹1200</td>
+          <td>Silage</td>
+          <td>2200 kg</td>
+          <td>340 kg</td>
+          <td>327 kg</td>
+          <td>Admin</td>
+          <td class="action-icons">
+            <i data-lucide="pencil" class="lucide-icon"></i>
+            <i data-lucide="trash" class="lucide-icon"></i>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+  lucide.createIcons();
+  document.getElementById("menuBtn").addEventListener("click", () => {
+    const sidebar = document.getElementById("sidebar");
+    sidebar.classList.toggle("-translate-x-full");
+  });
+</script>
+</body>
+</html>

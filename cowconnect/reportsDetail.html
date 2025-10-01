@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dry Matter Chart</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@1.28.0/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .lucide-icon {
+      width: 24px;
+      height: 24px;
+      color: #4b5563;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .lucide-icon:hover {
+      color: #16a34a;
+    }
+    .tooltip {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tooltip-text {
+      position: absolute;
+      left: 3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #1f2937;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .tooltip:hover .tooltip-text {
+      opacity: 1;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      left: 3.5rem;
+      top: 2.5rem;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.375rem;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 0.25rem 0;
+      font-size: 0.85rem;
+      color: #374151;
+      text-decoration: none;
+    }
+    .dropdown-content a:hover {
+      color: #16a34a;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block !important;
+    }
+    /* For sidebar transition on mobile */
+    #sidebar {
+      transition: transform 0.3s;
+    }
+    .sidebar-open {
+      transform: translateX(0) !important;
+    }
+    .sidebar-closed {
+      transform: translateX(-100%) !important;
+    }
+    @media (min-width: 768px) {
+      #sidebar {
+        transform: translateX(0) !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Toggle Button (for mobile) -->
+  <button id="menuBtn" class="p-3 m-3 bg-green-600 text-white rounded-lg fixed top-4 left-4 shadow-md z-50 md:hidden">
+    ☰
+  </button>
+
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-20 bg-white shadow-lg flex flex-col items-center justify-between fixed top-0 left-0 h-full sidebar-closed md:translate-x-0 z-40">
+      <div class="flex flex-col items-center space-y-6 pt-4">
+        <div class="tooltip">
+          <i data-lucide="layout-dashboard" class="lucide-icon"></i>
+          <span class="tooltip-text">Overview</span>
+        </div><br>
+        <div class="tooltip dropdown">
+          <i data-lucide="leaf" class="lucide-icon dropdown-btn"></i>
+          <span class="tooltip-text">Feeding</span>
+          <div class="dropdown-content hidden">
+            <a href="#">Feeding Plans</a>
+            <a href="#">Feeding Stuffs</a>
+            <a href="#">Feeding Section</a>
+            <a href="#">Concentrate</a>
+            <a href="#">Location</a>
+            <a href="#">Operator</a>
+            <a href="#">Shared rations</a>
+          </div>
+        </div><br>
+        <div class="tooltip dropdown">
+          <i data-lucide="package" class="lucide-icon dropdown-btn"></i>
+          <span class="tooltip-text">Stock</span>
+          <div class="dropdown-content hidden">
+            <a href="#">WeighedIn</a>
+            <a href="#">Yield</a>
+            <a href="#">Silos</a>
+            <a href="#">Fields</a>
+            <a href="#">Products</a>
+            <a href="#">Drivers</a>
+            <a href="#">Nir Data</a>
+          </div>
+        </div><br>
+        <div class="tooltip dropdown">
+          <i data-lucide="bar-chart" class="lucide-icon dropdown-btn"></i>
+          <span class="tooltip-text">Reports</span>
+          <div class="dropdown-content hidden">
+            <a href="#">Reports</a>
+            <a href="#">Mixdata</a>
+            <a href="#">Used feed</a>
+            <a href="#">Used by feedsection</a>
+            <a href="#">Mix precision</a>
+            <a href="#">Summed loads</a>
+            <a href="#">Summed loads by day </a>
+          </div>
+        </div><br>
+        <div class="tooltip">
+          <i data-lucide="droplet" class="lucide-icon"></i>
+          <span class="tooltip-text">Milk Data</span>
+        </div><br>
+        <div class="tooltip">
+          <i data-lucide="settings" class="lucide-icon"></i>
+          <span class="tooltip-text">Settings</span>
+        </div>
+      </div>
+      <div class="py-6 text-xs text-gray-400">
+        <span class="rotate-90 block">&copy; 2025</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-0 md:ml-20 p-4 overflow-y-auto">
+     <div class="max-w-[97rem] mx-auto py-8 px-4">
+    <!-- Filter Section -->
+    <div class="bg-white rounded-xl shadow flex flex-col md:flex-row md:items-center gap-4 md:gap-8 px-6 py-4 mb-8 border border-gray-100">
+      <div class="flex items-center gap-2">
+        <label class="text-sm font-medium text-gray-600">From:</label>
+        <input type="date" class="border border-gray-300 rounded px-2 py-1 focus:ring-2 focus:ring-blue-200 focus:outline-none transition" />
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="text-sm font-medium text-gray-600">Feedsection:</label>
+        <select class="border border-gray-300 rounded px-2 py-1 focus:ring-2 focus:ring-blue-200 focus:outline-none transition">
+          <option>Group 1.1</option>
+          <option>Group 1.2</option>
+          <option>Group 2</option>
+        </select>
+      </div>
+      <div class="flex-1"></div>
+      <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg shadow transition font-medium">Update</button>
+    </div>
+
+    <!-- Group Label -->
+    <div class="flex items-center mb-4">
+      <div class="w-2 h-8 bg-gradient-to-b from-yellow-400 to-blue-400 rounded-lg mr-3"></div>
+      <h2 class="text-2xl font-extrabold text-gray-800 tracking-tight">Group 1.1</h2>
+    </div>
+
+    <!-- Chart Card -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-10 border border-gray-100">
+      <canvas id="dryMatterChart" height="100"></canvas>
+    </div>
+
+    <!-- Data Table Card -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+      <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
+        <div class="text-gray-500 text-sm">Showing 1 to 3 of 3 entries</div>
+        <div class="space-x-2">
+          <button class="bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded text-sm text-gray-700 transition">Copy</button>
+          <button class="bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded text-sm text-gray-700 transition">CSV</button>
+          <button class="bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded text-sm text-gray-700 transition">Excel</button>
+          <button class="bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded text-sm text-gray-700 transition">PDF</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-lg border border-gray-100">
+        <table class="min-w-full text-sm text-gray-800">
+          <thead class="bg-gradient-to-r from-blue-100 via-yellow-100 to-green-100">
+            <tr>
+              <th class="px-3 py-2 font-semibold text-left">Date</th>
+              <th class="px-3 py-2 font-semibold text-left">Number of animals</th>
+              <th class="px-3 py-2 font-semibold text-left">Kg Wet</th>
+              <th class="px-3 py-2 font-semibold text-left">Kg Wet per animal</th>
+              <th class="px-3 py-2 font-semibold text-left">Kg Dry per animal</th>
+              <th class="px-3 py-2 font-semibold text-left">3d per animal avg</th>
+              <th class="px-3 py-2 font-semibold text-left">Residual</th>
+              <th class="px-3 py-2 font-semibold text-left">Residual pct</th>
+              <th class="px-3 py-2 font-semibold text-left">Actual drymatter</th>
+              <th class="px-3 py-2 font-semibold text-left">MilkPerCow</th>
+              <th class="px-3 py-2 font-semibold text-left">FeedEff</th>
+              <th class="px-3 py-2 font-semibold text-left">CostPerCow</th>
+              <th class="px-3 py-2 font-semibold text-left">CostPerKgDm</th>
+              <th class="px-3 py-2 font-semibold text-left">CostPerKgECM</th>
+              <th class="px-3 py-2 font-semibold text-left">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr class="hover:bg-blue-50 transition">
+              <td class="px-3 py-2">21/05/2025 00:00:00</td>
+              <td class="px-3 py-2">100</td>
+              <td class="px-3 py-2">2551.00</td>
+              <td class="px-3 py-2">25.51</td>
+              <td class="px-3 py-2">12.86</td>
+              <td class="px-3 py-2">23.43</td>
+              <td class="px-3 py-2">0.00</td>
+              <td class="px-3 py-2">0.00</td>
+              <td class="px-3 py-2">12.86</td>
+              <td class="px-3 py-2">0.00</td>
+              <td class="px-3 py-2">0.00</td>
+              <td class="px-3 py-2">340.11</td>
+              <td class="px-3 py-2">26.45</td>
+              <td class="px-3 py-2">0.00</td>
+              <td class="px-3 py-2">
+                <button class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs shadow transition">View</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-blue-50 transition">
+              <td class="px-3 py-2">20/05/2025 00:00:00</td>
+              <td class="px-3 py-2">100</td>
+              <td class="px-3 py-2">4776.00</td>
+              <td class="px-3 py-2">47.76</td>
+              <td class="px-3 py-2">24.12</td>
+              <td class="px-3 py-2">26.21</td>
+              <td class="px-3 py-2">39.00</td>
+              <td class="px-3 py-2">0.79</td>
+              <td class="px-3 py-2">23.93</td>
+              <td class="px-3 py-2">0.00</td>
+              <td class="px-3 py-2">0.00</td>
+              <td class="px-3 py-2">645.56</td>
+              <td class="px-3 py-2">26.98</td>
+              <td class="px-3 py-2">0.00</td>
+              <td class="px-3 py-2">
+                <button class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs shadow transition">View</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-blue-50 transition">
+              <td class="px-3 py-2">19/05/2025 00:00:00</td>
+              <td class="px-3 py-2">100</td>
+              <td class="px-3 py-2">6944.00</td>
+              <td class="px-3 py-2">69.44</td>
+              <td class="px-3 py-2">35.05</td>
+              <td class="px-3 py-2">21.87</td>
+              <td class="px-3 py-2">29.00</td>
+              <td class="px-3 py-2">0.40</td>
+              <td class="px-3 py-2">34.91</td>
+              <td class="px-3 py-2">0.00</td>
+              <td class="px-3 py-2">0.00</td>
+              <td class="px-3 py-2">930.90</td>
+              <td class="px-3 py-2">26.67</td>
+              <td class="px-3 py-2">0.00</td>
+              <td class="px-3 py-2">
+                <button class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs shadow transition">View</button>
+              </td>
+            </tr>
+            <!-- Add more rows as needed -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- End Table Card -->
+  </div>
+
+  <script>
+    // Lucide icons init
+    lucide.createIcons();
+
+    // Sidebar toggle for mobile
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('sidebar-open');
+      sidebar.classList.toggle('sidebar-closed');
+    });
+
+    // Dropdowns for touch devices
+    document.querySelectorAll('.dropdown').forEach(drop => {
+      drop.addEventListener('click', function(e) {
+        // Only toggle if clicked on icon or span, not on links
+        if (e.target.classList.contains('lucide-icon') || e.target.classList.contains('tooltip-text')) {
+          const content = this.querySelector('.dropdown-content');
+          if (content) {
+            content.classList.toggle('hidden');
+          }
+        }
+      });
+      // Hide dropdown when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!drop.contains(e.target)) {
+          const content = drop.querySelector('.dropdown-content');
+          if (content) content.classList.add('hidden');
+        }
+      });
+    });
+
+    // Chart.js code
+    const ctx = document.getElementById('dryMatterChart').getContext('2d');
+    const dryMatterChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [
+          'Apr 23', 'Apr 26', 'Apr 29', 'May 02', 'May 05', 'May 08',
+          'May 11', 'May 14', 'May 17', 'May 20'
+        ],
+        datasets: [
+          {
+            label: 'Actual drymatter',
+            data: [22, 25, 33, 20, 18, 12, 28, 10, 27, 14],
+            borderColor: '#facc15',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            tension: 0.3
+          },
+          {
+            label: '3 days average',
+            data: [22, 22, 22, 24, 23, 19, 20, 21, 23, 24],
+            borderColor: '#60a5fa',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            tension: 0.3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            labels: {
+              usePointStyle: true
+            },
+            position: 'top',
+            align: 'center'
+          },
+          title: {
+            display: true,
+            text: 'Dry Matter Chart',
+            position: 'top',
+            align: 'center',
+            font: {
+              size: 18,
+              weight: 'bold'
+            }
+          }
+        },
+        scales: {
+          y: {
+            min: 10,
+            max: 40,
+            ticks: {
+              stepSize: 5
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

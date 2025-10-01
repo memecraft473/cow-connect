@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feed Report - Unique UI</title>
+  <!-- Tailwind CDN for utility classes -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/lucide.min.js"></script>
+     <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Sidebar custom styles */
+    .lucide-icon {
+      width: 24px;
+      height: 24px;
+      color: #4b5563;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .lucide-icon:hover {
+      color: #16a34a;
+    }
+    .tooltip {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tooltip-text {
+      position: absolute;
+      left: 3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #1f2937;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .tooltip:hover .tooltip-text {
+      opacity: 1;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      left: 3.5rem;
+      top: 2.5rem;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.375rem;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      z-index: 100;
+      min-width: 160px;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 0.25rem 0;
+      font-size: 0.85rem;
+      color: #374151;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    .dropdown-content a:hover {
+      color: #16a34a;
+      background: #f0fdf4;
+    }
+    .dropdown:hover .dropdown-content,
+    .dropdown:focus-within .dropdown-content {
+      display: block !important;
+    }
+    /* Sidebar overlay for mobile */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.25);
+      z-index: 39;
+    }
+    .sidebar-open .sidebar-overlay {
+      display: block;
+    }
+    .sidebar-open #sidebar {
+      transform: translateX(0) !important;
+    }
+    /* Hide sidebar on mobile by default */
+    #sidebar {
+      transform: translateX(-100%);
+    }
+    @media (min-width: 768px) {
+      #sidebar {
+        transform: translateX(0) !important;
+      }
+      .sidebar-overlay {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Mobile Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Toggle Button (for mobile) -->
+  <button id="menuBtn" class="p-3 m-3 bg-green-600 text-white rounded-lg fixed top-4 left-4 shadow-md z-50 md:hidden">
+    ☰
+  </button>
+
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-20 bg-white shadow-lg flex flex-col items-center justify-between fixed top-0 left-0 h-full transform transition-transform duration-300 z-40">
+      <div class="flex flex-col items-center space-y-6 pt-4">
+        <a href="index.html" target="_self" class="tooltip">
+        <i data-lucide="layout-dashboard" class="lucide-icon"></i>
+        <span class="tooltip-text">Overview</span>
+      </a><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="leaf" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Feeding</span>
+        <div class="dropdown-content hidden">
+          <a href="Feedplans.html">Feeding Plans</a>
+          <a href="FeedStuffs.html">Feeding Stuffs</a>
+          <a href="FeedSection.css">Feeding Section</a>
+          <a href="Staticconcentrate.html">Concentrate</a>
+          <a href="Location.html">Location</a>
+          <a href="Operator.html">Operator</a>
+          <a href="Rations.html">Shared rations</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="package" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Stock</span>
+        <div class="dropdown-content hidden">
+          <a href="WeighedIn.html">WeighedIn</a>
+          <a href="Yield.html">Yield</a>
+          <a href="Silos.html">Silos</a>
+          <a href="#">Fields</a>
+          <a href="Product.html">Products</a>
+          <a href="Drivers.html">Drivers</a>
+          <a href="#">Nir Data</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="bar-chart" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Reports</span>
+        <div class="dropdown-content hidden">
+          <a href="reports.html">Reports</a>
+          <a href="Milkdata.html">Mixdata</a>
+          <a href="usedfeed.html">Used feed</a>
+          <a href="usebyfeedsection.html">Used by feedsection</a>
+          <a href="Mixprecision.html">Mix preciosion</a>
+          <a href="Summed.html">Summed loads</a>
+          <a href="Summeddaybyday.html">Summed loads by day </a>
+        </div>
+      </div><br>
+     <a href="Milkdata.html" target="_self" class="tooltip">
+  <i data-lucide="droplet" class="lucide-icon"></i>
+  <span class="tooltip-text">Milk Data</span>
+</a><br>
+      <a href="setting.html" target="_self" class="tooltip">
+        <i data-lucide="settings" class="lucide-icon"></i>
+        <span class="tooltip-text">Settings</span>
+      </a>  
+    </div>
+      <div class="py-6 text-xs text-gray-400">
+        <span class="rotate-90 block">&copy; 2025</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-0 md:ml-20 p-6 overflow-y-auto">
+      <div class="max-w-[96rem] mx-auto bg-white shadow-lg rounded-xl p-8 mt-6">
+        <h1 class="text-2xl font-bold text-blue-700 mb-6">Feed Report</h1>
+        <!-- Filters -->
+        <form class="flex flex-wrap gap-6 mb-8 items-end">
+          <div>
+            <label class="block text-blue-700 font-semibold mb-1 flex items-center gap-2">
+              <i class="fa fa-layer-group"></i> Type
+            </label>
+            <select class="w-40 rounded-md border border-gray-300 p-2">
+              <option>Select Type</option>
+              <option>Grain</option>
+              <option>Silage</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-blue-700 font-semibold mb-1 flex items-center gap-2">
+              <i class="fa fa-seedling"></i> Section
+            </label>
+            <select class="w-40 rounded-md border border-gray-300 p-2">
+              <option>Select Section</option>
+              <option>Section A</option>
+              <option>Section B</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-blue-700 font-semibold mb-1 flex items-center gap-2">
+              <i class="fa fa-calendar-alt"></i> From
+            </label>
+            <input type="date" class="rounded-md border border-gray-300 p-2" value="2025-04-20">
+          </div>
+          <div>
+            <label class="block text-blue-700 font-semibold mb-1 flex items-center gap-2">
+              <i class="fa fa-calendar-alt"></i> To
+            </label>
+            <input type="date" class="rounded-md border border-gray-300 p-2" value="2025-05-21">
+          </div>
+          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-md flex items-center gap-2">
+            <i class="fa fa-sync-alt"></i> Update
+          </button>
+        </form>
+        <!-- Table -->
+        <div class="overflow-x-auto rounded-lg border border-gray-200">
+          <table class="min-w-full text-gray-700">
+            <thead>
+              <tr class="bg-blue-600 text-white">
+                <th class="py-3 px-4 text-left"><i class="fa fa-leaf"></i> FeedStuff</th>
+                <th class="py-3 px-4 text-center"><i class="fa fa-balance-scale"></i> Kg Wet/animal</th>
+                <th class="py-3 px-4 text-center"><i class="fa fa-weight-hanging"></i> KG</th>
+                <th class="py-3 px-4 text-center"><i class="fa fa-euro-sign"></i> €</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <tr class="hover:bg-blue-50">
+                <td class="py-3 px-4">Maize Silage</td>
+                <td class="py-3 px-4 text-center">12.5</td>
+                <td class="py-3 px-4 text-center">250</td>
+                <td class="py-3 px-4 text-center">45.00</td>
+              </tr>
+              <tr class="hover:bg-blue-50">
+                <td class="py-3 px-4">Alfalfa Hay</td>
+                <td class="py-3 px-4 text-center">4.0</td>
+                <td class="py-3 px-4 text-center">80</td>
+                <td class="py-3 px-4 text-center">22.00</td>
+              </tr>
+              <!-- More rows as needed -->
+              <tr class="bg-blue-100 font-bold">
+                <td class="py-3 px-4">Sum</td>
+                <td class="py-3 px-4 text-center">16.5</td>
+                <td class="py-3 px-4 text-center">330</td>
+                <td class="py-3 px-4 text-center">67.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Pagination -->
+        <div class="flex justify-end gap-4 items-center mt-6">
+          <button id="prev-btn" class="bg-blue-600 text-white px-5 py-2 rounded-md flex items-center gap-2 disabled:bg-blue-200" disabled>
+            <i class="fa fa-arrow-left"></i> Previous
+          </button>
+          <span id="page-info" class="font-semibold text-blue-700">Page 1 of 1</span>
+          <button id="next-btn" class="bg-blue-600 text-white px-5 py-2 rounded-md flex items-center gap-2 disabled:bg-blue-200" disabled>
+            Next <i class="fa fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Lucide icons init -->
+  <script>
+    lucide.createIcons();
+
+    // Sidebar mobile toggle logic
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    function openSidebar() {
+      document.body.classList.add('sidebar-open');
+    }
+    function closeSidebar() {
+      document.body.classList.remove('sidebar-open');
+    }
+    menuBtn.addEventListener('click', openSidebar);
+    overlay.addEventListener('click', closeSidebar);
+
+    // Dropdowns for sidebar (show on hover/focus)
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+      dropdown.addEventListener('mouseenter', () => {
+        dropdown.querySelector('.dropdown-content').classList.remove('hidden');
+      });
+      dropdown.addEventListener('mouseleave', () => {
+        dropdown.querySelector('.dropdown-content').classList.add('hidden');
+      });
+      dropdown.querySelector('.dropdown-btn').addEventListener('focus', () => {
+        dropdown.querySelector('.dropdown-content').classList.remove('hidden');
+      });
+      dropdown.querySelector('.dropdown-btn').addEventListener('blur', () => {
+        dropdown.querySelector('.dropdown-content').classList.add('hidden');
+      });
+    });
+
+    // Dummy pagination logic for demonstration
+    const rows = Array.from(document.querySelectorAll('#table-body tr:not(.bg-blue-100)'));
+    const itemsPerPage = 2;
+    let currentPage = 1;
+    const totalPages = Math.ceil(rows.length / itemsPerPage);
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const pageInfo = document.getElementById('page-info');
+    const tbody = document.getElementById('table-body');
+    const sumRow = document.querySelector('.bg-blue-100');
+
+    function renderTablePage(page) {
+      tbody.innerHTML = '';
+      const start = (page - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      rows.slice(start, end).forEach(row => tbody.appendChild(row));
+      tbody.appendChild(sumRow);
+      pageInfo.textContent = `Page ${page} of ${totalPages}`;
+      prevBtn.disabled = page === 1;
+      nextBtn.disabled = page === totalPages;
+    }
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderTablePage(currentPage);
+      }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderTablePage(currentPage);
+      }
+    });
+    renderTablePage(currentPage);
+  </script>
+</body>
+</html>

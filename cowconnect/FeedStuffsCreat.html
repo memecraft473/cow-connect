@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create FeedStuff</title>
+  <link rel="stylesheet" href="FeedStuffsCreat.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="container">
+    <h2>Create FeedStuff</h2>
+    <form class="feed-form">
+      <div class="form-group">
+        <label for="name"><i data-lucide="clipboard"></i> Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter feed name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="drymatter"><i data-lucide="droplet"></i> Drymatter</label>
+        <input type="number" step="0.01" id="drymatter" name="drymatter" placeholder="Enter drymatter %" required>
+      </div>
+
+      <div class="form-group">
+        <label for="type"><i data-lucide="list"></i> Type</label>
+        <select id="type" name="type" required>
+          <option value="" disabled selected>Select type</option>
+          <option>Roughage</option>
+          <option>Concentrate</option>
+          <option>Minerals</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="stock"><i data-lucide="warehouse"></i> Stock</label>
+        <input type="number" id="stock" name="stock" placeholder="Enter stock quantity" required>
+      </div>
+
+      <div class="form-group">
+        <label for="cents"><i data-lucide="dollar-sign"></i> Cents per kg</label>
+        <input type="number" step="0.01" id="cents" name="cents" placeholder="Enter price" required>
+      </div>
+
+      <div class="button-group">
+        <button type="submit"><i data-lucide="check-circle"></i> Create</button>
+        <a href="FeedStuffs.html" class="back-link"><i data-lucide="arrow-left"></i> Back to List</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

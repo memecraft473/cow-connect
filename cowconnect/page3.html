@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Dashboard</title>
+  <link href="page3.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    window.onload = () => {
+      lucide.createIcons();
+    };
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- <body class="bg-gray-100"> -->
+<!-- Toggle Button (for mobile) -->
+<button id="menuBtn" class="p-3 m-3 bg-green-600 text-white rounded-lg fixed top-4 left-4 shadow-md z-50 md:hidden">
+  ☰
+</button>
+
+<div class="flex h-screen">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-20 bg-white shadow-lg flex flex-col items-center justify-between fixed top-0 left-0 h-full transform -translate-x-full transition-transform duration-300 md:translate-x-0 z-40">
+    <div class="flex flex-col items-center space-y-6 pt-4">
+      <div class="tooltip">
+        <i data-lucide="layout-dashboard" class="lucide-icon"></i>
+        <span class="tooltip-text">Overview</span>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="leaf" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Feeding</span>
+        <div class="dropdown-content hidden">
+          <a href="#">Feed Schedule</a>
+          <a href="#">Nutrition Plan</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="package" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Stock</span>
+        <div class="dropdown-content hidden">
+          <a href="#">Fodder</a>
+          <a href="#">Medical Stock</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="bar-chart" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Reports</span>
+        <div class="dropdown-content hidden">
+          <a href="#">Daily</a>
+          <a href="#">Monthly</a>
+        </div>
+      </div><br>
+      <div class="tooltip">
+        <i data-lucide="droplet" class="lucide-icon"></i>
+        <span class="tooltip-text">Milk Data</span>
+      </div><br>
+      <div class="tooltip">
+        <i data-lucide="settings" class="lucide-icon"></i>
+        <span class="tooltip-text">Settings</span>
+      </div>
+    </div>
+    <div class="py-6 text-xs text-gray-400">
+      <span class="rotate-90 block">&copy; 2025</span>
+    </div>
+  </aside>
+
+
+
+
+
+  <div class="max-w-7xl mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">📦 Dairy Farm Stock Dashboard</h1>
+
+    <!-- Replace each grid container with this: -->
+
+<!-- Animal Stock -->
+<h2 class="text-xl font-bold mb-4 text-gray-700">🐮 Animal Stock</h2>
+<div class="horizontal-scroll mb-8">
+  <div class="stock-card border-green">
+    <div class="emoji">🐄</div>
+    <div>
+      <h3>Dairy Cows</h3>
+      <p>Total: <span id="cowTotal">...</span> | Milking: <span id="cowMilking">...</span> | Dry: <span id="cowDry">...</span></p>
+    </div>
+  </div>
+
+  <div class="stock-card border-red">
+    <div class="emoji">🐂</div>
+    <div>
+      <h3>Bulls</h3>
+      <p>Total: <span id="bullTotal">...</span></p>
+    </div>
+  </div>
+
+  <div class="stock-card border-yellow">
+    <div class="emoji">🐃</div>
+    <div>
+      <h3>Heifers</h3>
+      <p>Total: <span id="heiferTotal">...</span></p>
+    </div>
+  </div>
+
+  <div class="stock-card border-blue">
+    <div class="emoji">🐤</div>
+    <div>
+      <h3>Calves</h3>
+      <p>Total: <span id="calfTotal">...</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- Feed Stock -->
+<h2 class="text-xl font-bold mb-4 text-gray-700">🌾 Feed Stock</h2>
+<div class="horizontal-scroll mb-8">
+  <div class="stock-card border-yellow-dark">
+    <div class="emoji">🌾</div>
+    <div>
+      <h3>Wheat Straw</h3>
+      <p>Quantity: <span id="wheatStraw">...</span> kg</p>
+    </div>
+  </div>
+
+  <div class="stock-card border-green">
+    <div class="emoji">🌽</div>
+    <div>
+      <h3>Corn Silage</h3>
+      <p>Quantity: <span id="cornSilage">...</span> kg</p>
+    </div>
+  </div>
+
+  <div class="stock-card border-teal">
+    <div class="emoji">🌱</div>
+    <div>
+      <h3>Green Fodder</h3>
+      <p>Quantity: <span id="greenFodder">...</span> kg</p>
+    </div>
+  </div>
+
+  <div class="stock-card border-blue-light">
+    <div class="emoji">💧</div>
+    <div>
+      <h3>Water</h3>
+      <p>Usage: <span id="water">...</span> L/day</p>
+    </div>
+  </div>
+</div>
+
+<!-- Special Mixes -->
+<h2 class="text-xl font-bold mb-4 text-gray-700">🥗 Special Mixes</h2>
+<div class="horizontal-scroll mb-8">
+  <div class="stock-card border-pink">
+    <div class="emoji">🥗</div>
+    <div>
+      <h3>Pre Mix</h3>
+      <p>Quantity: <span id="preMix">...</span> kg</p>
+    </div>
+  </div>
+
+  <div class="stock-card border-indigo">
+    <div class="emoji">🍲</div>
+    <div>
+      <h3>TMR</h3>
+      <p>Stock: <span id="tmr">...</span> kg</p>
+    </div>
+  </div>
+
+  <div class="stock-card border-purple">
+    <div class="emoji">🧪</div>
+    <div>
+      <h3>Boosters</h3>
+      <p>Units: <span id="boosters">...</span> packets</p>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Add New Stock Button -->
+    <div class="flex justify-center mb-8">
+      <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full text-lg shadow-md transition-colors">
+        ➕ Add New Stock
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const stockData = {
+      animalStock: {
+        cows: { total: 250, milking: 200, dry: 50 },
+        bulls: { total: 10 },
+        heifers: { total: 45 },
+        calves: { total: 60 },
+      },
+      feedStock: {
+        wheatStraw: 1200,
+        cornSilage: 2200,
+        greenFodder: 1800,
+        water: 6000,
+      },
+      specialMixes: {
+        preMix: 250,
+        tmr: 1000,
+        boosters: 300,
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const d = stockData;
+      document.getElementById("cowTotal").textContent = d.animalStock.cows.total;
+      document.getElementById("cowMilking").textContent = d.animalStock.cows.milking;
+      document.getElementById("cowDry").textContent = d.animalStock.cows.dry;
+      document.getElementById("bullTotal").textContent = d.animalStock.bulls.total;
+      document.getElementById("heiferTotal").textContent = d.animalStock.heifers.total;
+      document.getElementById("calfTotal").textContent = d.animalStock.calves.total;
+      document.getElementById("wheatStraw").textContent = d.feedStock.wheatStraw;
+      document.getElementById("cornSilage").textContent = d.feedStock.cornSilage;
+      document.getElementById("greenFodder").textContent = d.feedStock.greenFodder;
+      document.getElementById("water").textContent = d.feedStock.water;
+      document.getElementById("preMix").textContent = d.specialMixes.preMix;
+      document.getElementById("tmr").textContent = d.specialMixes.tmr;
+      document.getElementById("boosters").textContent = d.specialMixes.boosters;
+    });
+  </script>
+</body>
+</html>

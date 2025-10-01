@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Silos Dashboard</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+    .hover-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 9999px;
+    }
+
+    .lucide-icon {
+      width: 24px;
+      height: 24px;
+      color: #4b5563;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .lucide-icon:hover {
+      color: #16a34a;
+    }
+    .tooltip {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tooltip-text {
+      position: absolute;
+      left: 3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #1f2937;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .tooltip:hover .tooltip-text {
+      opacity: 1;
+    }
+    .dropdown-content {
+      position: absolute;
+      left: 3.5rem;
+      top: 2.5rem;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.375rem;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 0.25rem 0;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+    .dropdown-content a:hover {
+      color: #16a34a;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block !important;
+    }
+     .glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+    .hover-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+<!-- Mobile Toggle Button -->
+<button id="menuBtn" class="p-3 m-3 bg-green-600 text-white rounded-lg fixed top-4 left-4 shadow-md z-50 md:hidden">
+  ☰
+</button>
+
+<!-- Sidebar -->
+<aside id="sidebar" class="w-20 bg-white shadow-lg flex flex-col items-center justify-between fixed top-0 left-0 h-full transform -translate-x-full transition-transform duration-300 md:translate-x-0 z-40">
+  <div class="flex flex-col items-center space-y-6 pt-4">
+       <a href="index.html" target="_self" class="tooltip">
+        <i data-lucide="layout-dashboard" class="lucide-icon"></i>
+        <span class="tooltip-text">Overview</span>
+      </a><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="leaf" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Feeding</span>
+        <div class="dropdown-content hidden">
+          <a href="Feedplans.html">Feeding Plans</a>
+          <a href="FeedStuffs.html">Feeding Stuffs</a>
+          <a href="FeedSection.css">Feeding Section</a>
+          <a href="Staticconcentrate.html">Concentrate</a>
+          <a href="Location.html">Location</a>
+          <a href="Operator.html">Operator</a>
+          <a href="Rations.html">Shared rations</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="package" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Stock</span>
+        <div class="dropdown-content hidden">
+          <a href="WeighedIn.html">WeighedIn</a>
+          <a href="Yield.html">Yield</a>
+          <a href="Silos.html">Silos</a>
+          <a href="#">Fields</a>
+          <a href="Product.html">Products</a>
+          <a href="Drivers.html">Drivers</a>
+          <a href="#">Nir Data</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="bar-chart" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Reports</span>
+        <div class="dropdown-content hidden">
+          <a href="reports.html">Reports</a>
+          <a href="Milkdata.html">Mixdata</a>
+          <a href="usedfeed.html">Used feed</a>
+          <a href="usebyfeedsection.html">Used by feedsection</a>
+          <a href="Mixprecision.html">Mix preciosion</a>
+          <a href="Summed.html">Summed loads</a>
+          <a href="Summeddaybyday.html">Summed loads by day </a>
+        </div>
+      </div><br>
+     <a href="Milkdata.html" target="_self" class="tooltip">
+  <i data-lucide="droplet" class="lucide-icon"></i>
+  <span class="tooltip-text">Milk Data</span>
+</a><br>
+      <a href="setting.html" target="_self" class="tooltip">
+        <i data-lucide="settings" class="lucide-icon"></i>
+        <span class="tooltip-text">Settings</span>
+      </a>  
+    </div>
+  <div class="py-6 text-xs text-gray-400">
+    <span class="rotate-90 block">&copy; 2025</span>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<div class="max-w-7xl mx-auto px-4 py-8">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-4xl font-extrabold text-green-700 flex items-center gap-2">
+      <i data-lucide="silo" class="w-8 h-8 text-green-600"></i>
+      Silos Overview
+    </h1>
+    <a href="Silos_creat.html" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 flex items-center gap-2 shadow">
+      <i data-lucide="plus" class="w-4 h-4"></i>
+      Create New
+    </a>
+  </div>
+
+  <!-- Filters & Actions -->
+  <div class="glass rounded-lg p-4 mb-6 flex flex-wrap gap-4 items-center shadow">
+    <div>
+      <label for="statusDate" class="block text-sm font-semibold text-gray-600 mb-1">Status Date</label>
+      <input type="date" id="statusDate" class="border px-3 py-2 rounded w-48" />
+    </div>
+
+    <button class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 flex items-center gap-2 shadow">
+      <i data-lucide="refresh-ccw" class="w-4 h-4"></i>
+      Update
+    </button>
+
+    <div class="ml-auto flex flex-wrap items-center gap-3 text-sm text-gray-600">
+      <input type="text" placeholder="Search..." class="border px-3 py-2 rounded shadow-sm" />
+      <button class="hover:text-green-700">CSV</button>
+      <button class="hover:text-green-700">Excel</button>
+      <button class="hover:text-green-700">PDF</button>
+      <button class="hover:text-green-700">Print</button>
+    </div>
+  </div>
+
+  <!-- Table Headers -->
+  <div class="grid grid-cols-12 font-semibold text-gray-700 bg-gray-50 border-y py-3 px-4 rounded-t">
+    <div class="col-span-5">📦 Stock Name</div>
+    <div class="col-span-3">⚖️ Actual</div>
+    <div class="col-span-2">⏳ Days Left</div>
+    <div class="col-span-2 text-right">✏️ Actions</div>
+  </div>
+
+  <!-- Rows -->
+  <div class="divide-y bg-white rounded-b overflow-hidden shadow">
+    <!-- Repeat this for each row -->
+    <div class="grid grid-cols-12 items-center py-4 px-4 transition hover:bg-green-50 hover-card">
+      <div class="col-span-5 flex items-center gap-2">
+        <i data-lucide="package" class="w-4 h-4 text-gray-500"></i>
+        Acid Buf
+      </div>
+      <div class="col-span-3 text-gray-700">0 Kg</div>
+      <div class="col-span-2">
+        <span class="badge bg-yellow-100 text-yellow-700">--</span>
+      </div>
+      <div class="col-span-2 flex justify-end gap-2">
+        <button class="text-blue-600 hover:underline flex items-center gap-1">
+          <i data-lucide="edit" class="w-4 h-4"></i>Edit
+        </button>
+        <button class="text-red-600 hover:underline flex items-center gap-1">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>Delete
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12 items-center py-4 px-4 transition hover:bg-green-50 hover-card">
+      <div class="col-span-5 flex items-center gap-2">
+        <i data-lucide="package" class="w-4 h-4 text-gray-500"></i>
+        Channa Straw
+      </div>
+      <div class="col-span-3 text-gray-700">5,355 Kg</div>
+      <div class="col-span-2">
+        <span class="badge bg-green-100 text-green-700">12 days</span>
+      </div>
+      <div class="col-span-2 flex justify-end gap-2">
+        <button class="text-blue-600 hover:underline flex items-center gap-1">
+          <i data-lucide="edit" class="w-4 h-4"></i>Edit
+        </button>
+        <button class="text-red-600 hover:underline flex items-center gap-1">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>Delete
+        </button>
+      </div>
+    </div>
+    <!-- Add more rows as needed -->
+  </div>
+    <!-- Navigation Buttons -->
+  <div class="w-full max-w-md mx-auto mt-8 flex justify-between">
+    <a href="PreviousPage.html"
+       class="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400 transition duration-200 shadow">
+      ← Previous
+    </a>
+    <a href="NextPage.html"
+       class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-200 shadow">
+      Next →
+    </a>
+  </div>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+
+  menuBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('-translate-x-full');
+  });
+</script>
+
+</body>
+</html>

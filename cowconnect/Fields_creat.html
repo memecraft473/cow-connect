@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Field</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    window.onload = () => {
+      lucide.createIcons();
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8 font-sans">
+  <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-semibold text-gray-800 flex items-center gap-2">
+        <i data-lucide="leaf" class="w-6 h-6 text-green-600"></i>
+        Create Field
+      </h1>
+      <a href="Fields.html" class="text-blue-600 hover:underline text-sm flex items-center gap-1">
+        <i data-lucide="arrow-left-circle" class="w-4 h-4"></i> Back to List
+      </a>
+    </div>
+
+    <form class="space-y-6">
+      <!-- Field Name -->
+      <div class="relative">
+        <label class="block text-gray-700 text-sm font-medium mb-1 flex items-center gap-2">
+          <i data-lucide="map-pin" class="w-4 h-4 text-gray-500"></i>
+          Field Name
+        </label>
+        <input type="text" placeholder="Enter field name" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400" required>
+      </div>
+
+      <!-- Ha -->
+      <div class="relative">
+        <label class="block text-gray-700 text-sm font-medium mb-1 flex items-center gap-2">
+          <i data-lucide="ruler" class="w-4 h-4 text-gray-500"></i>
+          Area (Ha)
+        </label>
+        <input type="number" placeholder="Enter hectares" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400" required>
+      </div>
+
+      <!-- Crop Name -->
+      <div class="relative">
+        <label class="block text-gray-700 text-sm font-medium mb-1 flex items-center gap-2">
+          <i data-lucide="sprout" class="w-4 h-4 text-gray-500"></i>
+          Crop Name
+        </label>
+        <input type="text" placeholder="Enter crop name" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400" required>
+      </div>
+
+      <!-- Distance -->
+      <div class="relative">
+        <label class="block text-gray-700 text-sm font-medium mb-1 flex items-center gap-2">
+          <i data-lucide="move-horizontal" class="w-4 h-4 text-gray-500"></i>
+          Distance (Km)
+        </label>
+        <input type="number" placeholder="Enter distance" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400" required>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 rounded-lg flex items-center justify-center gap-2">
+        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+        Create Field
+      </button>
+    </form>
+  </div>
+</body>
+</html>

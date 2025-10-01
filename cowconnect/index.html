@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dairy Dashboard</title> 
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+   <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    window.onload = () => {
+      lucide.createIcons();
+    };
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+
+<!-- Toggle Button (for mobile) -->
+<button id="menuBtn" class="p-3 m-3 bg-green-600 text-white rounded-lg fixed top-4 left-4 shadow-md z-50 md:hidden">
+  ☰
+</button>
+
+<div class="flex h-screen">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-20 bg-white shadow-lg flex flex-col items-center justify-between fixed top-0 left-0 h-full transform -translate-x-full transition-transform duration-300 md:translate-x-0 z-40">
+    <div class="flex flex-col items-center space-y-6 pt-4">
+      <a href="index.html" target="_self" class="tooltip">
+        <i data-lucide="layout-dashboard" class="lucide-icon"></i>
+        <span class="tooltip-text">Overview</span>
+      </a><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="leaf" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Feeding</span>
+        <div class="dropdown-content hidden">
+          <a href="Feedplans.html">Feeding Plans</a>
+          <a href="FeedStuffs.html">Feeding Stuffs</a>
+          <a href="FeedSection.html">Feeding Section</a>
+          <a href="Staticconcentrate.html">Concentrate</a>  
+          <a href="Location.html">Location</a>
+          <a href="Operator.html">Operator</a>
+          <a href="Rations.html">Shared rations</a>
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="package" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Stock</span>
+        <div class="dropdown-content hidden">
+          <a href="WeighedIn.html">WeighedIn</a>
+          <a href="Yield.html">Yield</a>
+          <a href="Silos.html">Silos</a>
+          <a href="Fields.html">Fields</a>
+          <a href="Product.html">Products</a>
+          <a href="Drivers.html">Drivers</a>
+          <!-- <a href="#">Nir Data</a> -->
+        </div>
+      </div><br>
+      <div class="tooltip dropdown">
+        <i data-lucide="bar-chart" class="lucide-icon dropdown-btn"></i>
+        <span class="tooltip-text">Reports</span>
+        <div class="dropdown-content hidden">
+          <a href="reports.html">Reports</a>
+          <a href="Milkdata.html">Mixdata</a>
+          <a href="usedfeed.html">Used feed</a>
+          <a href="usebyfeedsection.html">Used by feedsection</a>
+          <a href="Mixprecision.html">Mix preciosion</a>
+          <a href="Summed.html">Summed loads</a>
+          <a href="Summeddaybyday.html">Summed loads by day </a>
+        </div>
+      </div><br>
+     <a href="Milkdata.html" target="_self" class="tooltip">
+  <i data-lucide="droplet" class="lucide-icon"></i>
+  <span class="tooltip-text">Milk Data</span>
+</a><br>
+      <a href="setting.html" target="_self" class="tooltip">
+        <i data-lucide="settings" class="lucide-icon"></i>
+        <span class="tooltip-text">Settings</span>
+      </a>  
+    </div>
+    <div class="py-6 text-xs text-gray-400">
+      <span class="rotate-90 block">&copy; 2025</span>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 ml-0 md:ml-20 ">
+    <div class="text-center text-4xl font-bold mb-6">
+      <img src="img/WhatsApp Image 2025-05-23 at 12.18.12 PM.jpeg" alt="Farm Logo" class="mx-auto w-20 h-20 rounded-full mb-2 animate-bounce-slow">
+      Farm Overview
+    </div>
+
+    <!-- Cards Section -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-2xl shadow-xl hover:scale-105 transform transition duration-300 flex items-center gap-4">
+        <i data-lucide="dog" class="text-green-500 w-10 h-10 animate-bounce-slow"></i>
+        <div>
+          <h4 class="text-lg font-semibold">Animal Count</h4>
+          <p class="text-gray-600">Total: 40</p>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-xl hover:scale-105 transform transition duration-300 flex items-center gap-4">
+        <i data-lucide="droplet" class="text-blue-500 w-10 h-10 animate-bounce-slow"></i>
+        <div>
+          <h4 class="text-lg font-semibold">Daily Milk</h4>
+          <p class="text-gray-600">22 Liters</p>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-xl hover:scale-105 transform transition duration-300 flex items-center gap-4">
+        <i data-lucide="package" class="text-yellow-500 w-10 h-10 animate-bounce-slow"></i>
+        <div>
+          <h4 class="text-lg font-semibold">Fodder Used</h4>
+          <p class="text-gray-600">80 Kg</p>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-xl hover:scale-105 transform transition duration-300 flex items-center gap-4">
+        <i data-lucide="leaf" class="text-green-400 w-10 h-10 animate-bounce-slow"></i>
+        <div>
+          <h4 class="text-lg font-semibold">Feeding Schedule</h4>
+          <p class="text-gray-600">Updated</p>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-xl hover:scale-105 transform transition duration-300 flex items-center gap-4">
+        <i data-lucide="bar-chart" class="text-purple-500 w-10 h-10 animate-bounce-slow"></i>
+        <div>
+          <h4 class="text-lg font-semibold">Reports</h4>
+          <p class="text-gray-600">Monthly Summary</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white p-4 rounded-xl shadow-md">
+        <canvas id="milkChart"></canvas>
+      </div>
+      <div class="bg-white p-4 rounded-xl shadow-md">
+        <canvas id="cowChart"></canvas>
+      </div>
+      <div class="bg-white p-4 rounded-xl shadow-md">
+        <canvas id="feedChart"></canvas>
+      </div>
+    </div><br><br>
+
+<!-- Feed Stock -->
+<<!-- Feed Stock -->
+<h1 class="text-xl font-bold mb-4 text-gray-700">🌾 Feed Stock</h1>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-8">
+  <!-- Card 1: Wheat Straw -->
+<div class="relative bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+  <a href="index_creat.html" target="_self" class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">
+  ✏️
+</a>
+
+  <div class="flex items-center mb-2">
+    <span class="text-3xl mr-2">🌾</span>
+    <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+  </div>
+  <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,200 kg</span></div>
+  <div class="mt-2 text-xs text-yellow-800 font-semibold">Freshly harvested</div>
+</div>
+
+
+  <!-- Card 2: Corn Stalk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-orange-200 border-2 border-orange-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+   <a href="index_creat.html" target="_self" class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">
+  ✏️
+</a>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌽</span>
+      <span class="font-bold text-lg text-orange-700">Corn Stalk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">850 kg</span></div>
+    <div class="mt-2 text-xs text-orange-800 font-semibold">Organic batch</div>
+  </div>
+
+  <!-- Card 3: Sunflower Husk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-200 border-2 border-yellow-200 rounded-xl shadow p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <a href="index_creat.html" target="_self" class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">
+  ✏️
+</a>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌻</span>
+      <span class="font-bold text-lg text-yellow-600">Sunflower Husk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">430 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-700 font-semibold">High fiber</div>
+  </div>
+
+  <!-- Card 4: Rice Bran -->
+  <div class="relative bg-gradient-to-br from-amber-50 to-amber-200 border-2 border-amber-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <a href="index_creat.html" target="_self" class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">
+  ✏️
+</a>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🍚</span>
+      <span class="font-bold text-lg text-amber-700">Rice Bran</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">600 kg</span></div>
+    <div class="mt-2 text-xs text-amber-800 font-semibold">Enriched</div>
+  </div>
+
+  <!-- Card 5: Cottonseed Cake -->
+  <div class="relative bg-gradient-to-br from-gray-50 to-gray-200 border-2 border-gray-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <a href="index_creat.html" target="_self" class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">
+  ✏️
+</a>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌱</span>
+      <span class="font-bold text-lg text-gray-700">Cottonseed Cake</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">300 kg</span></div>
+    <div class="mt-2 text-xs text-gray-700 font-semibold">Protein rich</div>
+  </div>
+
+  <!-- Card 6: Alfalfa Hay -->
+  <div class="relative bg-gradient-to-br from-green-50 to-green-200 border-2 border-green-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+   <a href="index_creat.html" target="_self" class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">
+  ✏️
+</a>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌿</span>
+      <span class="font-bold text-lg text-green-700">Alfalfa Hay</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,050 kg</span></div>
+    <div class="mt-2 text-xs text-green-800 font-semibold">Premium quality</div>
+  </div>
+
+  <!-- Card 7: Corn Silage -->
+  <div class="relative bg-gradient-to-br from-yellow-100 to-yellow-300 border-2 border-yellow-400 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+   <a href="index_creat.html" target="_self" class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">
+  ✏️
+</a>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌾</span>
+      <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,180 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-800 font-semibold">Batch #2</div>
+  </div>
+   <!-- Card 1: Wheat Straw -->
+<div class="relative bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+  <a href="index_creat.html" target="_self" class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">
+  ✏️
+</a>
+  <div class="flex items-center mb-2">
+    <span class="text-3xl mr-2">🌾</span>
+    <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+  </div>
+  <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,200 kg</span></div>
+  <div class="mt-2 text-xs text-yellow-800 font-semibold">Freshly harvested</div>
+</div>
+
+
+  <!-- Card 2: Corn Stalk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-orange-200 border-2 border-orange-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <a href="index_creat.html" target="_self" class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">
+  ✏️
+</a>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌽</span>
+      <span class="font-bold text-lg text-orange-700">Corn Stalk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">850 kg</span></div>
+    <div class="mt-2 text-xs text-orange-800 font-semibold">Organic batch</div>
+  </div>
+
+  <!-- Card 3: Sunflower Husk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-200 border-2 border-yellow-200 rounded-xl shadow p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+   <a href="index_creat.html" target="_self" class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">
+  ✏️
+</a>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌻</span>
+      <span class="font-bold text-lg text-yellow-600">Sunflower Husk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">430 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-700 font-semibold">High fiber</div>
+  </div>
+
+  <!-- Card 4: Rice Bran -->
+  <div class="relative bg-gradient-to-br from-amber-50 to-amber-200 border-2 border-amber-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <a href="index_creat.html" target="_self" class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">
+  ✏️
+</a>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🍚</span>
+      <span class="font-bold text-lg text-amber-700">Rice Bran</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">600 kg</span></div>
+    <div class="mt-2 text-xs text-amber-800 font-semibold">Enriched</div>
+  </div>
+
+  <!-- Card 5: Cottonseed Cake -->
+  <div class="relative bg-gradient-to-br from-gray-50 to-gray-200 border-2 border-gray-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+   <a href="index_creat.html" target="_self" class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">
+  ✏️
+</a>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌱</span>
+      <span class="font-bold text-lg text-gray-700">Cottonseed Cake</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">300 kg</span></div>
+    <div class="mt-2 text-xs text-gray-700 font-semibold">Protein rich</div>
+  </div>
+
+  <!-- Card 6: Alfalfa Hay -->
+  <div class="relative bg-gradient-to-br from-green-50 to-green-200 border-2 border-green-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-green-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌿</span>
+      <span class="font-bold text-lg text-green-700">Alfalfa Hay</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,050 kg</span></div>
+    <div class="mt-2 text-xs text-green-800 font-semibold">Premium quality</div>
+  </div>
+
+  <!-- Card 7: Corn Silage -->
+  <div class="relative bg-gradient-to-br from-yellow-100 to-yellow-300 border-2 border-yellow-400 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌾</span>
+      <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,180 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-800 font-semibold">Batch #2</div>
+  </div>
+   <!-- Card 1: Wheat Straw -->
+<div class="relative bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+  <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+  <div class="flex items-center mb-2">
+    <span class="text-3xl mr-2">🌾</span>
+    <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+  </div>
+  <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,200 kg</span></div>
+  <div class="mt-2 text-xs text-yellow-800 font-semibold">Freshly harvested</div>
+</div>
+
+
+  <!-- Card 2: Corn Stalk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-orange-200 border-2 border-orange-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-orange-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌽</span>
+      <span class="font-bold text-lg text-orange-700">Corn Stalk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">850 kg</span></div>
+    <div class="mt-2 text-xs text-orange-800 font-semibold">Organic batch</div>
+  </div>
+
+  <!-- Card 3: Sunflower Husk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-200 border-2 border-yellow-200 rounded-xl shadow p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌻</span>
+      <span class="font-bold text-lg text-yellow-600">Sunflower Husk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">430 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-700 font-semibold">High fiber</div>
+  </div>
+
+  <!-- Card 4: Rice Bran -->
+  <div class="relative bg-gradient-to-br from-amber-50 to-amber-200 border-2 border-amber-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-amber-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🍚</span>
+      <span class="font-bold text-lg text-amber-700">Rice Bran</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">600 kg</span></div>
+    <div class="mt-2 text-xs text-amber-800 font-semibold">Enriched</div>
+  </div>
+
+  <!-- Card 5: Cottonseed Cake -->
+  <div class="relative bg-gradient-to-br from-gray-50 to-gray-200 border-2 border-gray-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-gray-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌱</span>
+      <span class="font-bold text-lg text-gray-700">Cottonseed Cake</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">300 kg</span></div>
+    <div class="mt-2 text-xs text-gray-700 font-semibold">Protein rich</div>
+  </div>
+
+  <!-- Card 6: Alfalfa Hay -->
+  <div class="relative bg-gradient-to-br from-green-50 to-green-200 border-2 border-green-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-green-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌿</span>
+      <span class="font-bold text-lg text-green-700">Alfalfa Hay</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,050 kg</span></div>
+    <div class="mt-2 text-xs text-green-800 font-semibold">Premium quality</div>
+  </div>
+
+  <!-- Card 7: Corn Silage -->
+  <div class="relative bg-gradient-to-br from-yellow-100 to-yellow-300 border-2 border-yellow-400 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌾</span>
+      <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,180 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-800 font-semibold">Batch #2</div>
+  </div>
+   <!-- Card 1: Wheat Straw -->
+<div class="relative bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+  <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+  <div class="flex items-center mb-2">
+    <span class="text-3xl mr-2">🌾</span>
+    <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+  </div>
+  <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,200 kg</span></div>
+  <div class="mt-2 text-xs text-yellow-800 font-semibold">Freshly harvested</div>
+</div>
+
+
+  <!-- Card 2: Corn Stalk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-orange-200 border-2 border-orange-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-orange-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌽</span>
+      <span class="font-bold text-lg text-orange-700">Corn Stalk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">850 kg</span></div>
+    <div class="mt-2 text-xs text-orange-800 font-semibold">Organic batch</div>
+  </div>
+
+  <!-- Card 3: Sunflower Husk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-200 border-2 border-yellow-200 rounded-xl shadow p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌻</span>
+      <span class="font-bold text-lg text-yellow-600">Sunflower Husk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">430 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-700 font-semibold">High fiber</div>
+  </div>
+
+  <!-- Card 4: Rice Bran -->
+  <div class="relative bg-gradient-to-br from-amber-50 to-amber-200 border-2 border-amber-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-amber-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🍚</span>
+      <span class="font-bold text-lg text-amber-700">Rice Bran</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">600 kg</span></div>
+    <div class="mt-2 text-xs text-amber-800 font-semibold">Enriched</div>
+  </div>
+
+  <!-- Card 5: Cottonseed Cake -->
+  <div class="relative bg-gradient-to-br from-gray-50 to-gray-200 border-2 border-gray-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-gray-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌱</span>
+      <span class="font-bold text-lg text-gray-700">Cottonseed Cake</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">300 kg</span></div>
+    <div class="mt-2 text-xs text-gray-700 font-semibold">Protein rich</div>
+  </div>
+
+  <!-- Card 6: Alfalfa Hay -->
+  <div class="relative bg-gradient-to-br from-green-50 to-green-200 border-2 border-green-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-green-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌿</span>
+      <span class="font-bold text-lg text-green-700">Alfalfa Hay</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,050 kg</span></div>
+    <div class="mt-2 text-xs text-green-800 font-semibold">Premium quality</div>
+  </div>
+
+  <!-- Card 7: Corn Silage -->
+  <div class="relative bg-gradient-to-br from-yellow-100 to-yellow-300 border-2 border-yellow-400 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌾</span>
+      <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,180 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-800 font-semibold">Batch #2</div>
+  </div>
+   <!-- Card 1: Wheat Straw -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+  <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+  <div class="flex items-center mb-2">
+    <span class="text-3xl mr-2">🌾</span>
+    <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+  </div>
+  <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,200 kg</span></div>
+  <div class="mt-2 text-xs text-yellow-800 font-semibold">Freshly harvested</div>
+</div>
+
+
+  <!-- Card 2: Corn Stalk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-orange-200 border-2 border-orange-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-orange-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌽</span>
+      <span class="font-bold text-lg text-orange-700">Corn Stalk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">850 kg</span></div>
+    <div class="mt-2 text-xs text-orange-800 font-semibold">Organic batch</div>
+  </div>
+
+  <!-- Card 3: Sunflower Husk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-200 border-2 border-yellow-200 rounded-xl shadow p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌻</span>
+      <span class="font-bold text-lg text-yellow-600">Sunflower Husk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">430 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-700 font-semibold">High fiber</div>
+  </div>
+
+  <!-- Card 4: Rice Bran -->
+  <div class="relative bg-gradient-to-br from-amber-50 to-amber-200 border-2 border-amber-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-amber-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🍚</span>
+      <span class="font-bold text-lg text-amber-700">Rice Bran</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">600 kg</span></div>
+    <div class="mt-2 text-xs text-amber-800 font-semibold">Enriched</div>
+  </div>
+
+  <!-- Card 5: Cottonseed Cake -->
+  <div class="relative bg-gradient-to-br from-gray-50 to-gray-200 border-2 border-gray-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-gray-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌱</span>
+      <span class="font-bold text-lg text-gray-700">Cottonseed Cake</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">300 kg</span></div>
+    <div class="mt-2 text-xs text-gray-700 font-semibold">Protein rich</div>
+  </div>
+
+  <!-- Card 6: Alfalfa Hay -->
+  <div class="relative bg-gradient-to-br from-green-50 to-green-200 border-2 border-green-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-green-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌿</span>
+      <span class="font-bold text-lg text-green-700">Alfalfa Hay</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,050 kg</span></div>
+    <div class="mt-2 text-xs text-green-800 font-semibold">Premium quality</div>
+  </div>
+
+  <!-- Card 7: Corn Silage -->
+  <div class="relative bg-gradient-to-br from-yellow-100 to-yellow-300 border-2 border-yellow-400 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌾</span>
+      <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,180 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-800 font-semibold">Batch #2</div>
+  </div>
+   <!-- Card 1: Wheat Straw -->
+<div class="relative bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+  <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+  <div class="flex items-center mb-2">
+    <span class="text-3xl mr-2">🌾</span>
+    <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+  </div>
+  <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,200 kg</span></div>
+  <div class="mt-2 text-xs text-yellow-800 font-semibold">Freshly harvested</div>
+</div>
+
+
+
+  <!-- Card 2: Corn Stalk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-orange-200 border-2 border-orange-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-orange-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌽</span>
+      <span class="font-bold text-lg text-orange-700">Corn Stalk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">850 kg</span></div>
+    <div class="mt-2 text-xs text-orange-800 font-semibold">Organic batch</div>
+  </div>
+
+  <!-- Card 3: Sunflower Husk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-200 border-2 border-yellow-200 rounded-xl shadow p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌻</span>
+      <span class="font-bold text-lg text-yellow-600">Sunflower Husk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">430 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-700 font-semibold">High fiber</div>
+  </div>
+
+  <!-- Card 4: Rice Bran -->
+  <div class="relative bg-gradient-to-br from-amber-50 to-amber-200 border-2 border-amber-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-amber-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🍚</span>
+      <span class="font-bold text-lg text-amber-700">Rice Bran</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">600 kg</span></div>
+    <div class="mt-2 text-xs text-amber-800 font-semibold">Enriched</div>
+  </div>
+
+  <!-- Card 5: Cottonseed Cake -->
+  <div class="relative bg-gradient-to-br from-gray-50 to-gray-200 border-2 border-gray-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-gray-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌱</span>
+      <span class="font-bold text-lg text-gray-700">Cottonseed Cake</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">300 kg</span></div>
+    <div class="mt-2 text-xs text-gray-700 font-semibold">Protein rich</div>
+  </div>
+
+  <!-- Card 6: Alfalfa Hay -->
+  <div class="relative bg-gradient-to-br from-green-50 to-green-200 border-2 border-green-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-green-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌿</span>
+      <span class="font-bold text-lg text-green-700">Alfalfa Hay</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,050 kg</span></div>
+    <div class="mt-2 text-xs text-green-800 font-semibold">Premium quality</div>
+  </div>
+
+  <!-- Card 7: Corn Silage -->
+  <div class="relative bg-gradient-to-br from-yellow-100 to-yellow-300 border-2 border-yellow-400 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌾</span>
+      <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,180 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-800 font-semibold">Batch #2</div>
+  </div>
+   <!-- Card 1: Wheat Straw -->
+<div class="relative bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+  <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+  <div class="flex items-center mb-2">
+    <span class="text-3xl mr-2">🌾</span>
+    <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+  </div>
+  <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,200 kg</span></div>
+  <div class="mt-2 text-xs text-yellow-800 font-semibold">Freshly harvested</div>
+</div>
+
+
+
+  <!-- Card 2: Corn Stalk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-orange-200 border-2 border-orange-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-orange-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌽</span>
+      <span class="font-bold text-lg text-orange-700">Corn Stalk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">850 kg</span></div>
+    <div class="mt-2 text-xs text-orange-800 font-semibold">Organic batch</div>
+  </div>
+
+  <!-- Card 3: Sunflower Husk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-200 border-2 border-yellow-200 rounded-xl shadow p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌻</span>
+      <span class="font-bold text-lg text-yellow-600">Sunflower Husk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">430 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-700 font-semibold">High fiber</div>
+  </div>
+
+  <!-- Card 4: Rice Bran -->
+  <div class="relative bg-gradient-to-br from-amber-50 to-amber-200 border-2 border-amber-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-amber-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🍚</span>
+      <span class="font-bold text-lg text-amber-700">Rice Bran</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">600 kg</span></div>
+    <div class="mt-2 text-xs text-amber-800 font-semibold">Enriched</div>
+  </div>
+
+  <!-- Card 5: Cottonseed Cake -->
+  <div class="relative bg-gradient-to-br from-gray-50 to-gray-200 border-2 border-gray-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-gray-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌱</span>
+      <span class="font-bold text-lg text-gray-700">Cottonseed Cake</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">300 kg</span></div>
+    <div class="mt-2 text-xs text-gray-700 font-semibold">Protein rich</div>
+  </div>
+
+  <!-- Card 6: Alfalfa Hay -->
+  <div class="relative bg-gradient-to-br from-green-50 to-green-200 border-2 border-green-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-green-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌿</span>
+      <span class="font-bold text-lg text-green-700">Alfalfa Hay</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,050 kg</span></div>
+    <div class="mt-2 text-xs text-green-800 font-semibold">Premium quality</div>
+  </div>
+
+  <!-- Card 7: Corn Silage -->
+  <div class="relative bg-gradient-to-br from-yellow-100 to-yellow-300 border-2 border-yellow-400 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌾</span>
+      <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,180 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-800 font-semibold">Batch #2</div>
+  </div>
+   <!-- Card 1: Wheat Straw -->
+<div class="relative bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+  <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+  <div class="flex items-center mb-2">
+    <span class="text-3xl mr-2">🌾</span>
+    <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+  </div>
+  <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,200 kg</span></div>
+  <div class="mt-2 text-xs text-yellow-800 font-semibold">Freshly harvested</div>
+</div>
+
+
+  <!-- Card 2: Corn Stalk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-orange-200 border-2 border-orange-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-orange-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌽</span>
+      <span class="font-bold text-lg text-orange-700">Corn Stalk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">850 kg</span></div>
+    <div class="mt-2 text-xs text-orange-800 font-semibold">Organic batch</div>
+  </div>
+
+  <!-- Card 3: Sunflower Husk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-200 border-2 border-yellow-200 rounded-xl shadow p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌻</span>
+      <span class="font-bold text-lg text-yellow-600">Sunflower Husk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">430 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-700 font-semibold">High fiber</div>
+  </div>
+
+  <!-- Card 4: Rice Bran -->
+  <div class="relative bg-gradient-to-br from-amber-50 to-amber-200 border-2 border-amber-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-amber-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🍚</span>
+      <span class="font-bold text-lg text-amber-700">Rice Bran</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">600 kg</span></div>
+    <div class="mt-2 text-xs text-amber-800 font-semibold">Enriched</div>
+  </div>
+
+  <!-- Card 5: Cottonseed Cake -->
+  <div class="relative bg-gradient-to-br from-gray-50 to-gray-200 border-2 border-gray-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-gray-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌱</span>
+      <span class="font-bold text-lg text-gray-700">Cottonseed Cake</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">300 kg</span></div>
+    <div class="mt-2 text-xs text-gray-700 font-semibold">Protein rich</div>
+  </div>
+
+  <!-- Card 6: Alfalfa Hay -->
+  <div class="relative bg-gradient-to-br from-green-50 to-green-200 border-2 border-green-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-green-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌿</span>
+      <span class="font-bold text-lg text-green-700">Alfalfa Hay</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,050 kg</span></div>
+    <div class="mt-2 text-xs text-green-800 font-semibold">Premium quality</div>
+  </div>
+
+  <!-- Card 7: Corn Silage -->
+  <div class="relative bg-gradient-to-br from-yellow-100 to-yellow-300 border-2 border-yellow-400 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌾</span>
+      <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,180 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-800 font-semibold">Batch #2</div>
+  </div>
+   <!-- Card 1: Wheat Straw -->
+ <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+  <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+  <div class="flex items-center mb-2">
+    <span class="text-3xl mr-2">🌾</span>
+    <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+  </div>
+  <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,200 kg</span></div>
+  <div class="mt-2 text-xs text-yellow-800 font-semibold">Freshly harvested</div>
+</div>
+
+
+  <!-- Card 2: Corn Stalk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-orange-200 border-2 border-orange-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-orange-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌽</span>
+      <span class="font-bold text-lg text-orange-700">Corn Stalk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">850 kg</span></div>
+    <div class="mt-2 text-xs text-orange-800 font-semibold">Organic batch</div>
+  </div>
+
+  <!-- Card 3: Sunflower Husk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-200 border-2 border-yellow-200 rounded-xl shadow p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌻</span>
+      <span class="font-bold text-lg text-yellow-600">Sunflower Husk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">430 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-700 font-semibold">High fiber</div>
+  </div>
+
+  <!-- Card 4: Rice Bran -->
+  <div class="relative bg-gradient-to-br from-amber-50 to-amber-200 border-2 border-amber-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-amber-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🍚</span>
+      <span class="font-bold text-lg text-amber-700">Rice Bran</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">600 kg</span></div>
+    <div class="mt-2 text-xs text-amber-800 font-semibold">Enriched</div>
+  </div>
+
+  <!-- Card 5: Cottonseed Cake -->
+  <div class="relative bg-gradient-to-br from-gray-50 to-gray-200 border-2 border-gray-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-gray-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌱</span>
+      <span class="font-bold text-lg text-gray-700">Cottonseed Cake</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">300 kg</span></div>
+    <div class="mt-2 text-xs text-gray-700 font-semibold">Protein rich</div>
+  </div>
+
+  <!-- Card 6: Alfalfa Hay -->
+  <div class="relative bg-gradient-to-br from-green-50 to-green-200 border-2 border-green-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-green-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌿</span>
+      <span class="font-bold text-lg text-green-700">Alfalfa Hay</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,050 kg</span></div>
+    <div class="mt-2 text-xs text-green-800 font-semibold">Premium quality</div>
+  </div>
+
+  <!-- Card 7: Corn Silage -->
+  <div class="relative bg-gradient-to-br from-yellow-100 to-yellow-300 border-2 border-yellow-400 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌾</span>
+      <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,180 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-800 font-semibold">Batch #2</div>
+  </div>
+   <!-- Card 1: Wheat Straw -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+  <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+  <div class="flex items-center mb-2">
+    <span class="text-3xl mr-2">🌾</span>
+    <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+  </div>
+  <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,200 kg</span></div>
+  <div class="mt-2 text-xs text-yellow-800 font-semibold">Freshly harvested</div>
+</div>
+
+
+  <!-- Card 2: Corn Stalk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-orange-200 border-2 border-orange-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-orange-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌽</span>
+      <span class="font-bold text-lg text-orange-700">Corn Stalk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">850 kg</span></div>
+    <div class="mt-2 text-xs text-orange-800 font-semibold">Organic batch</div>
+  </div>
+
+  <!-- Card 3: Sunflower Husk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-200 border-2 border-yellow-200 rounded-xl shadow p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌻</span>
+      <span class="font-bold text-lg text-yellow-600">Sunflower Husk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">430 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-700 font-semibold">High fiber</div>
+  </div>
+
+  <!-- Card 4: Rice Bran -->
+  <div class="relative bg-gradient-to-br from-amber-50 to-amber-200 border-2 border-amber-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-amber-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🍚</span>
+      <span class="font-bold text-lg text-amber-700">Rice Bran</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">600 kg</span></div>
+    <div class="mt-2 text-xs text-amber-800 font-semibold">Enriched</div>
+  </div>
+
+  <!-- Card 5: Cottonseed Cake -->
+  <div class="relative bg-gradient-to-br from-gray-50 to-gray-200 border-2 border-gray-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-gray-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌱</span>
+      <span class="font-bold text-lg text-gray-700">Cottonseed Cake</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">300 kg</span></div>
+    <div class="mt-2 text-xs text-gray-700 font-semibold">Protein rich</div>
+  </div>
+
+  <!-- Card 6: Alfalfa Hay -->
+  <div class="relative bg-gradient-to-br from-green-50 to-green-200 border-2 border-green-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-green-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌿</span>
+      <span class="font-bold text-lg text-green-700">Alfalfa Hay</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,050 kg</span></div>
+    <div class="mt-2 text-xs text-green-800 font-semibold">Premium quality</div>
+  </div>
+
+  <!-- Card 7: Corn Silage -->
+  <div class="relative bg-gradient-to-br from-yellow-100 to-yellow-300 border-2 border-yellow-400 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌾</span>
+      <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,180 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-800 font-semibold">Batch #2</div>
+  </div>
+   <!-- Card 1: Wheat Straw -->
+<div class="relative bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+  <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+  <div class="flex items-center mb-2">
+    <span class="text-3xl mr-2">🌾</span>
+    <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+  </div>
+  <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,200 kg</span></div>
+  <div class="mt-2 text-xs text-yellow-800 font-semibold">Freshly harvested</div>
+</div>
+
+
+  <!-- Card 2: Corn Stalk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-orange-200 border-2 border-orange-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-orange-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌽</span>
+      <span class="font-bold text-lg text-orange-700">Corn Stalk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">850 kg</span></div>
+    <div class="mt-2 text-xs text-orange-800 font-semibold">Organic batch</div>
+  </div>
+
+  <!-- Card 3: Sunflower Husk -->
+  <div class="relative bg-gradient-to-br from-yellow-50 to-yellow-200 border-2 border-yellow-200 rounded-xl shadow p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-100 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌻</span>
+      <span class="font-bold text-lg text-yellow-600">Sunflower Husk</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">430 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-700 font-semibold">High fiber</div>
+  </div>
+
+  <!-- Card 4: Rice Bran -->
+  <div class="relative bg-gradient-to-br from-amber-50 to-amber-200 border-2 border-amber-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-amber-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🍚</span>
+      <span class="font-bold text-lg text-amber-700">Rice Bran</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">600 kg</span></div>
+    <div class="mt-2 text-xs text-amber-800 font-semibold">Enriched</div>
+  </div>
+
+  <!-- Card 5: Cottonseed Cake -->
+  <div class="relative bg-gradient-to-br from-gray-50 to-gray-200 border-2 border-gray-300 rounded-xl shadow-md p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-gray-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌱</span>
+      <span class="font-bold text-lg text-gray-700">Cottonseed Cake</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">300 kg</span></div>
+    <div class="mt-2 text-xs text-gray-700 font-semibold">Protein rich</div>
+  </div>
+
+  <!-- Card 6: Alfalfa Hay -->
+  <div class="relative bg-gradient-to-br from-green-50 to-green-200 border-2 border-green-300 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-green-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌿</span>
+      <span class="font-bold text-lg text-green-700">Alfalfa Hay</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,050 kg</span></div>
+    <div class="mt-2 text-xs text-green-800 font-semibold">Premium quality</div>
+  </div>
+
+  <!-- Card 7: Corn Silage -->
+  <div class="relative bg-gradient-to-br from-yellow-100 to-yellow-300 border-2 border-yellow-400 rounded-xl shadow-lg p-4 min-h-[140px] flex flex-col justify-end group hover:scale-105 transition-transform duration-200">
+    <button class="absolute top-2 right-2 bg-white rounded-full p-1 shadow hover:bg-yellow-200 transition" title="Edit">✏️</button>
+    <div class="flex items-center mb-2">
+      <span class="text-3xl mr-2">🌾</span>
+      <span class="font-bold text-lg text-yellow-700">Wheat Straw</span>
+    </div>
+    <div class="text-gray-700 text-sm">Quantity: <span class="font-semibold">1,180 kg</span></div>
+    <div class="mt-2 text-xs text-yellow-800 font-semibold">Batch #2</div>
+  </div>
+
+  
+</div>
+
+  <div class="p-6 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Card 1 -->
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <h2 class="text-gray-700 font-semibold text-lg mb-4">Drymatter per day cows</h2>
+        <div class="flex gap-4 mb-4">
+          <div class="bg-blue-500 text-white p-4 rounded-lg flex-1 text-center">
+            <div class="text-sm">Cows</div>
+            <div class="text-2xl font-bold">597</div>
+          </div>
+          <div class="bg-yellow-400 text-white p-4 rounded-lg flex-1 text-center">
+            <div class="text-sm">DM Avg</div>
+            <div class="text-2xl font-bold">17.3</div>
+          </div>
+        </div>
+        <div class="graph-placeholder"></div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <h2 class="text-gray-700 font-semibold text-lg mb-4">Concentrate Roughage Ratio</h2>
+        <div class="flex gap-4 mb-4">
+          <div class="bg-blue-500 text-white p-4 rounded-lg flex-1 text-center">
+            <div class="text-sm">Roughage</div>
+            <div class="text-2xl font-bold">47%</div>
+          </div>
+          <div class="bg-yellow-400 text-white p-4 rounded-lg flex-1 text-center">
+            <div class="text-sm">Concentrate</div>
+            <div class="text-2xl font-bold">0%</div>
+          </div>
+        </div>
+        <div class="graph-placeholder"></div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <h2 class="text-gray-700 font-semibold text-lg mb-4">Feed Cost</h2>
+        <div class="flex gap-4 mb-4">
+          <div class="bg-blue-500 text-white p-4 rounded-lg flex-1 text-center">
+            <div class="text-sm">Cost per day</div>
+            <div class="text-2xl font-bold">294,584</div>
+          </div>
+          <div class="bg-yellow-400 text-white p-4 rounded-lg flex-1 text-center">
+            <div class="text-sm">Cost per animal</div>
+            <div class="text-2xl font-bold">487.0</div>
+          </div>
+        </div>
+        <div class="graph-placeholder"></div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="bg-white p-6 rounded-xl shadow-md">
+        <h2 class="text-gray-700 font-semibold text-lg mb-4">Feed Efficiency</h2>
+        <div class="flex gap-4 mb-4">
+          <div class="bg-blue-500 text-white p-4 rounded-lg flex-1 text-center">
+            <div class="text-sm">Milk per Cow</div>
+            <div class="text-2xl font-bold">0.0</div>
+          </div>
+          <div class="bg-yellow-400 text-white p-4 rounded-lg flex-1 text-center">
+            <div class="text-sm">ECM per DM</div>
+            <div class="text-2xl font-bold">0.00</div>
+          </div>
+        </div>
+        <div class="graph-placeholder"></div>
+      </div>
+       
+    </div>
+</main>
+    
+
+</body>
+</html>
+
+
+
+
+
+
+
+<!-- Scripts -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    lucide.createIcons();
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+    });
+
+    new Chart(document.getElementById('milkChart'), {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          label: 'Milk Output (Liters)',
+          data: [12, 19, 14, 20, 16, 18, 22],
+          backgroundColor: 'rgba(34, 197, 94, 0.2)',
+          borderColor: 'rgba(34, 197, 94, 1)',
+          borderWidth: 2,
+          fill: true
+        }]
+      }
+    });
+
+    new Chart(document.getElementById('cowChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Young', 'Adult', 'Old'],
+        datasets: [{
+          label: 'Number of Cows',
+          data: [10, 25, 5],
+          backgroundColor: [
+            'rgba(59, 130, 246, 0.7)',
+            'rgba(34, 197, 94, 0.7)',
+            'rgba(239, 68, 68, 0.7)'
+          ]
+        }]
+      }
+    });
+
+    new Chart(document.getElementById('feedChart'), {
+      type: 'pie',
+      data: {
+        labels: ['Grass', 'Hay', 'Grains'],
+        datasets: [{
+          label: 'Feed Composition',
+          data: [40, 35, 25],
+          backgroundColor: [
+            'rgba(16, 185, 129, 0.7)',
+            'rgba(250, 204, 21, 0.7)',
+            'rgba(147, 51, 234, 0.7)'
+          ]
+        }]
+      }
+    });
+  });
+
+    const stockData = {
+      animalStock: {
+        cows: { total: 250, milking: 200, dry: 50 },
+        bulls: { total: 10 },
+        heifers: { total: 45 },
+        calves: { total: 60 },
+      },
+      feedStock: {
+        wheatStraw: 1200,
+        cornSilage: 2200,
+        greenFodder: 1800,
+        water: 6000,
+      },
+      specialMixes: {
+        preMix: 250,
+        tmr: 1000,
+        boosters: 300,
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const d = stockData;
+      document.getElementById("cowTotal").textContent = d.animalStock.cows.total;
+      document.getElementById("cowMilking").textContent = d.animalStock.cows.milking;
+      document.getElementById("cowDry").textContent = d.animalStock.cows.dry;
+      document.getElementById("bullTotal").textContent = d.animalStock.bulls.total;
+      document.getElementById("heiferTotal").textContent = d.animalStock.heifers.total;
+      document.getElementById("calfTotal").textContent = d.animalStock.calves.total;
+      document.getElementById("wheatStraw").textContent = d.feedStock.wheatStraw;
+      document.getElementById("cornSilage").textContent = d.feedStock.cornSilage;
+      document.getElementById("greenFodder").textContent = d.feedStock.greenFodder;
+      document.getElementById("water").textContent = d.feedStock.water;
+      document.getElementById("preMix").textContent = d.specialMixes.preMix;
+      document.getElementById("tmr").textContent = d.specialMixes.tmr;
+      document.getElementById("boosters").textContent = d.specialMixes.boosters;
+    });
+  </script>
+
+
+</body>
+</html>
